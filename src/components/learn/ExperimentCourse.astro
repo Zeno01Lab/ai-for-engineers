@@ -151,7 +151,7 @@ const first = '#level-' + scope[0].id;
     <p>示例为虚构的 3D 打印订单。视频链接在新窗口打开，选段需自行暂停。也可以直接读中文原理、看提示，再做题。</p>
     <p><span data-path-summary></span>　<span data-path-storage></span> 答题和翻页不会自动记录完成。</p>
     <details id="course-map"><summary>八关先修关系与知识地图</summary><p>图中只标出各单元的选读时间。左侧目录和清单还包含动手练习时间。</p><PathGraph steps={scope}/></details>
-    <div id="course-records"><ProgressControls currentPath={path.id}/></div>
+    <ProgressControls/>
   </footer>
   <noscript>未启用 JavaScript 时可顺序浏览课程、视频和题解。互动检查与进度功能需要 JavaScript。</noscript>
   <script type="application/json" data-path-data set:html={JSON.stringify(scope).replace(/</g,'\\u003c')}/>

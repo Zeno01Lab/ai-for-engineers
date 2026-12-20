@@ -1,6 +1,6 @@
 import {pathState} from '../lib/path-state.mjs';
 import {setUnitStatus} from '../lib/storage/progress.mjs';
-import {readLearningProgress,saveLearningProgress,progressStorageStatus,type LearningProfile} from '../lib/storage/progress-store';
+import {readLearningProgress,saveLearningProgress,progressStorageStatus,saveMessage,type LearningProfile} from '../lib/storage/progress-store';
 import steps from '../data/learning-path.json';
 import paths from '../data/learning/paths.json';
 const root=document.querySelector<HTMLElement>('[data-learning-path]');
@@ -31,9 +31,16 @@ if(root){
     link.textContent = next ? '继续 · '+next.titleZh : '选择应用方向';
     if(!next)link.href = '#extensions';
   }
-  const status=progressStorageStatus();root!.querySelector('[data-path-storage]')!.textContent=status.warning||'Local only · 记录保存在此浏览器。';
+  const status=progressStorageStatus();root!.querySelector('[data-path-storage]')!.textContent=status.warning||status.notice||'Local only · 记录保存在此浏览器。';
  }
- function update(id:string,status:string,checked:boolean){const next=setUnitStatus(profile,id,status,steps,pathState(steps,profile.unitStatus),checked);if(next===profile)return;profile=next;saveLearningProgress(profile);paint();message.textContent=status==='not_started'?'Undone · 已撤销；下游完成记录保留，前置补回后恢复。':`Saved · 已记录「${byId.get(id)!.title}」。开始阅读不会自动点亮知识。`;}
+ function update(id:string,status:string,checked:boolean){
+   const next=setUnitStatus(profile,id,status,steps,pathState(steps,profile.unitStatus),checked);
+   if(next===profile)return;
+   const result=saveLearningProgress(next);
+   refresh();
+   const success=status==='not_started'?'已撤销本单元操作，后续记录保留。':`已记录「${byId.get(id)!.title}」。`;
+   message.textContent=saveMessage(result,success);
+ }
  cards.forEach(card=>{const id=card.dataset.level!,check=card.querySelector<HTMLInputElement>('[data-level-check]')!;check.addEventListener('change',paint);card.querySelector('[data-level-start]')!.addEventListener('click',()=>update(id,'in_progress',false));card.querySelector('[data-level-done]')!.addEventListener('click',()=>update(id,'completed',check.checked));card.querySelector('[data-level-prior]')!.addEventListener('click',()=>update(id,'already_known',check.checked));card.querySelector('[data-level-undo]')!.addEventListener('click',()=>{check.checked=false;update(id,'not_started',false);});});
  function reveal(){if(experiment || !location.hash)return;let id:string;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const target=document.getElementById(id);if(!target)return;let ancestor:HTMLElement|null=target;while(ancestor){if(ancestor instanceof HTMLDetailsElement)ancestor.open=true;ancestor=ancestor.parentElement;}requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
  function refresh(){profile=readLearningProgress();paint();}addEventListener('learning-path-change',refresh);addEventListener('pageshow',refresh);addEventListener('storage',refresh);addEventListener('hashchange',reveal);paint();reveal();

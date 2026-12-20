@@ -21,7 +21,7 @@ const byId=new Map(steps.map(s=>[s.id,s]));const knowledgeById=new Map(knowledge
 
 <section class="trail-dashboard" aria-label="我的学习进度"><div><span class="eyebrow">MY PROGRESS · 学习进度</span><strong data-path-count>0/{requiredCount} required covered · 必修已覆盖</strong><progress data-path-meter value="0" max={requiredCount} aria-label="所选课程范围的学习进度"/><p data-path-summary>学习记录为空。第一关不需要安装环境。</p></div><div class="trail-next"><a class="button" data-path-next href="#level-first-step">Start first unit · 开始第一步 · 约 5 分钟 →</a><a class="text-link" href={href('map/')}>查看已经点亮的地图 →</a></div></section>
 <p class="tiny" data-path-storage role="status">记录保存在此浏览器。</p>
-<ProgressControls currentPath={path?.id}/>
+<ProgressControls/>
 <PathGraph steps={displayed}/>
 <details class="course-catalog" id="unit-library" open={!compactCatalog}><summary>Course list · 全部课程与任务 <span>{displayed.length}</span></summary>
 <nav class="camp-jumps" aria-label="关卡目录">{camps.map(c=><a href={`#camp-${c.id}`}>{c.label}</a>)}</nav>

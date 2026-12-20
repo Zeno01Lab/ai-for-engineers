@@ -67,4 +67,6 @@
 
 单元标题填写 `title.en` / `title.zh`；概念的 `english` / `shortEnglish` / `title` 只在它自己的 Markdown 编辑。路径在 `src/data/learning/paths.json`，引用单元 ID，声明并列与选修。共享单元的进度不会因更换目标而丢失。横向层级由前置 DAG 计算，不代表耗时或统一难度；纵向表示方向。修改后验证卡片无重叠、平级对齐、前置线绕开无关卡片，并在真实浏览器核对双语文本、触屏与小地图。
 
-进度使用 `ai-for-engineers.progress.v1`，旧 `done` / `prior` 只读迁移。导入文件验证版本、ID 与状态；无效文件不能覆盖原记录。清空可撤销，能力自评独立保存且不在单元进度 JSON 中。维护流程和本轮本地验收分别见 `docs/CONTENT_WORKFLOW.md` 与 `docs/MVP_ACCEPTANCE.md`。发布、推送与仓库设置变更须获用户明确授权。
+打开页面只读进度。按顺序读取当前副本 `ai-for-engineers.progress.current.v1`、旧版 `ai-for-engineers.progress.v1` 和早期 `zeno-learning-path-v1`。仅第一项可以写入。即使当前副本已清空，也不自动合并旧记录。目录变化时逐项核对旧数据，保留可识别的状态，不猜测未知单元对应关系。进度面板可单独下载原件。旧目标或原始记录可能含有个人信息，排查时只使用模拟数据。
+
+可移植文件保留 schemaVersion 1。导入时严格验证版本、ID 与状态。导出当前记录仅包含经核对的字段。清空当前进度可立即撤销，能力自评和选修实验进度独立保存，不在单元进度 JSON 中。维护流程和本轮本地验收分别见 `docs/CONTENT_WORKFLOW.md` 与 `docs/MVP_ACCEPTANCE.md`。发布、推送与仓库设置变更须获用户明确授权。

@@ -8,7 +8,7 @@ A first AI experiment for engineers, bilingual knowledge maps, university video 
 - The three curated paths share 33 units. Learning prerequisites and parallel branches are separate from historical and conceptual connections.
 - Seven university course entries cover Stanford, MIT and Berkeley. 27 shared units include selected videos. The checked CMU archival recordings require login.
 - Personalization: anonymous browser-memory intake prepares profile.json and a Codex request. The downloadable kit includes public source, an unchanged personalization Skill, templates and validators. No online AI generation or personal-path import is currently provided.
-- Local progress: explicit checkpoints, known-unit declarations, shared progress, undo, safe export/import; no account, server, tracking or cloud sync.
+- Local progress stays in the browser. Opening a lesson never saves a goal. If a goal disappears from the catalog, recognized unit records remain available. Progress tools can download the untouched original or export the current records. Future edits use separate storage. There is no account or cloud sync.
 
 ## The first AI experiment
 
