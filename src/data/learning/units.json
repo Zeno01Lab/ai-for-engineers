@@ -266,6 +266,10 @@
     ],
     "resourceSelections": [
       {
+        "resourceId": "video-lab-trees",
+        "scope": "从头看第一个数值预测例子，找出一次分裂的条件和叶节点的预测值。"
+      },
+      {
         "resourceId": "video-stanford-cs229-2018",
         "scope": "Video alternative · 从 2018 播放列表选 Support Vector Machines，先看分类动机与图示，约 20 分钟；核函数推导留到后续。"
       },
@@ -680,6 +684,10 @@
     ],
     "resourceSelections": [
       {
+        "resourceId": "video-lab-metrics",
+        "scope": "看完短片，区分必须满足的条件与想要优化的目标。举出一个已有的比较办法。"
+      },
+      {
         "resourceId": "res-ax-dev-de6e11afbe",
         "scope": "只看实验中参数、目标与约束的定义；先写清设计空间、评价预算和一个 Random Search（随机搜索）基线，不要求完成整个 Ax 教程。"
       }
@@ -707,6 +715,10 @@
     ],
     "resourceSelections": [
       {
+        "resourceId": "video-lab-bayesian",
+        "scope": "选看开头约 12 分钟，记下试验成本、模型和下一次选择之间的关系。"
+      },
+      {
         "resourceId": "res-ax-dev-de6e11afbe",
         "scope": "从入门教程跟踪一个实验；按需查看参数、观测与建议点。"
       }
@@ -732,6 +744,10 @@
       "experiment-design"
     ],
     "resourceSelections": [
+      {
+        "resourceId": "video-lab-pareto",
+        "scope": "02:37–05:10，标出一个互不支配的方案对，再尝试添加一个硬上限。"
+      },
       {
         "resourceId": "res-pymoo-org-950177fe9b",
         "scope": "跟读多目标入门示例；先观察图与输出，运行需要 Python 与 pymoo。"
@@ -844,6 +860,10 @@
     ],
     "resourceSelections": [
       {
+        "resourceId": "video-lab-llms",
+        "scope": "先看这段短片，辨认上下文、下一个词元和预训练。"
+      },
+      {
         "resourceId": "video-stanford-cs224n-2024",
         "scope": "Video alternative · 从 2024 目录选 Language Models，先看预测下一个 token 的任务，约 20 分钟。"
       },
@@ -874,6 +894,10 @@
     ],
     "resourceSelections": [
       {
+        "resourceId": "video-lab-tool",
+        "scope": "看完约 5 分钟的短片，分开记录请求参数和工具实际返回值。"
+      },
+      {
         "resourceId": "res-huggingface-co-0671127e4d",
         "scope": "选读工具接口的例子；暂不配置外部服务。"
       }
@@ -899,6 +923,10 @@
       "tools-route"
     ],
     "resourceSelections": [
+      {
+        "resourceId": "video-lab-loop",
+        "scope": "14:17–23:21，观察一次完整的调用、结果与下一步选择。"
+      },
       {
         "resourceId": "res-huggingface-co-d3a62a9a11",
         "scope": "跟读 Think–Act–Observe 示例。"
@@ -926,6 +954,10 @@
     ],
     "resourceSelections": [
       {
+        "resourceId": "video-lab-rag",
+        "scope": "看完约 7 分钟的短片，区分找资料和用资料作答。"
+      },
+      {
         "resourceId": "res-huggingface-co-116732f0a8",
         "scope": "先看流程与检索部分；运行需要 Notebook、模型与相应环境。"
       }
@@ -951,6 +983,10 @@
       "agent-route"
     ],
     "resourceSelections": [
+      {
+        "resourceId": "video-lab-evals",
+        "scope": "15:15–23:15，观察从失败样本到可重复评测的步骤。"
+      },
       {
         "resourceId": "res-arxiv-org-4cd8fde22d",
         "scope": "研究阅读关：只读摘要、实验表与局限，公式和训练实现放到后续。"

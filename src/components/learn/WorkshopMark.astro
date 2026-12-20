@@ -1,0 +1,26 @@
+---
+interface Props{track:string}
+const {track}=Astro.props;
+---
+<svg width="64" height="54" viewBox="0 0 74 58" class="workshop-mark" fill="none" stroke="currentColor" aria-hidden="true" stroke-linejoin="round" stroke-width="1.8">
+  {track==='models'?<g>
+    <path d="M37 13V24H14V38 M37 24H59V38"/>
+    <circle cx="37" cy="9" r="6" fill="currentColor"/>
+    <rect x="4" y="38" width="20" height="14" rx="3"/>
+    <rect x="49" y="38" width="20" height="14" rx="3"/>
+    <path d="M9 46H19 M54 46H64" stroke-width="3"/>
+  </g>:track==='optimize'?<g>
+    <path d="M6 5V52H69" opacity=".55"/>
+    <path d="M11 42Q25 10 37 29T66 9L66 26Q51 57 35 38T11 49Z" fill="currentColor" stroke="none" opacity=".16"/>
+    <path d="M11 45Q24 17 36 34T66 16" stroke-linecap="round"/>
+    <path d="M64 49V14" stroke-dasharray="3 4"/>
+    <circle cx="15" cy="38" r="3" fill="currentColor"/><circle cx="40" cy="38" r="3" fill="currentColor"/>
+    <circle cx="64" cy="19" r="5" stroke-width="2.5"/>
+  </g>:<g>
+    <rect x="3" y="6" width="35" height="24" rx="6"/>
+    <path d="M11 15H28 M11 21H24 M38 17H56V27M51 22L56 27L61 22M35 42H19V34M14 38L19 33L24 38"/>
+    <rect x="37" y="30" width="33" height="23" rx="6" fill="currentColor" opacity=".14"/>
+    <rect x="37" y="30" width="33" height="23" rx="6"/><path d="M46 41l5 5 10-10" stroke-width="2.5"/>
+  </g>}
+</svg>
+<style>.workshop-mark{display:block;color:var(--accent);flex-shrink:0}</style>

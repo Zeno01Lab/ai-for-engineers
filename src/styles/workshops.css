@@ -1,0 +1,74 @@
+.ws-course [hidden],.ws-lab [hidden],.ws-switch[hidden]{display:none!important}
+.ws-course .exp-heading h1{font-size:23px}
+.ws-course .exp-index a:not(.exp-branch-link){grid-template-columns:20px minmax(0,1fr) 44px;padding:7px 8px;gap:6px;min-height:40px}
+.ws-course .exp-index a small{text-align:right;white-space:nowrap}
+.ws-course .exp-index p{margin-top:12px}
+.ws-course .exp-rail{padding-top:3px}
+.ws-course .lesson-intro h2{font-size:clamp(27px,2.8vw,39px);line-height:1.35}
+.ws-course .exp-explain h3 span{font-size:.85em;color:var(--lab-copy);font-weight:500}
+.ws-course .lesson-intro>p,.ws-course .exp-explain p,.ws-course .lesson-end p{max-width:49em;line-height:1.85}
+.ws-course .exp-heading .exp-plan{white-space:nowrap}
+.ws-course .self-check label>input{flex-shrink:0}
+.ws-course .lesson-sheet .self-check label{align-items:flex-start}
+.ws-lab h3{font-size:19px;margin:0}
+.ws-lab h4{font-size:16px;margin:12px 0 4px}
+.ws-lab,.ws-lab form,.ws-lab table{min-width:0;overflow-wrap:anywhere}
+.ws-lab .lab-picks label{line-height:1.5;max-width:100%}
+.ws-lab .lab-picks input,.ws-lab .try-number input{flex-shrink:0}
+.ws-lab .ws-switch,.ws-actions,.ws-more{display:flex;gap:8px;flex-wrap:wrap}
+.ws-switch{margin:16px 0 20px}
+.ws-lab .ws-switch button,.ws-course .ws-actions button,.ws-course .ws-json .ws-request{border:1px solid var(--lab-rule);border-radius:7px;padding:9px 14px;background:var(--bg);font-weight:540;color:var(--ink);min-height:42px;text-align:left}
+.ws-lab .ws-switch [aria-pressed=true],.ws-course .ws-json .ws-request{border-color:var(--lab-green);background:var(--lab-fill);color:var(--lab-green);font-weight:650}
+.ws-course .ws-actions button:hover{border-color:var(--lab-green);background:var(--lab-fill);text-decoration:none}
+.ws-lab .ws-prompt{font-weight:550;line-height:1.75;margin-top:12px}
+.ws-lab p.ws-note{font-size:14px;color:var(--lab-copy);line-height:1.7}
+.ws-number{display:inline-flex;flex-direction:column;align-items:flex-start;margin:7px 22px 8px 0}
+.ws-lab [aria-invalid=true]{outline:2px solid var(--lab-hot);outline-offset:3px}
+.ws-json{margin:16px 0 20px}
+.ws-json label{font-size:14px;font-weight:600}
+.ws-json textarea,.ws-json pre{display:block;box-sizing:border-box;width:100%;max-width:100%;border:1px solid var(--lab-rule);border-radius:9px;padding:14px 16px;background:var(--bg);font:15px/1.65 ui-monospace,Consolas,monospace;color:var(--ink);margin:7px 0 12px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-json pre{color:var(--lab-green);font-size:14px;overflow-wrap:anywhere;background:var(--lab-fill)}
+.ws-monitor{border-top:1px solid var(--lab-rule);margin:16px 0 3px}
+.ws-balance{display:flex;align-items:center;justify-content:space-between;font-size:14px;flex-wrap:wrap;gap:8px;color:var(--lab-green);padding:13px 0}
+.ws-balance span{background:var(--lab-fill);border-radius:6px;padding:4px 9px}
+.ws-monitor ol{margin:0;padding-left:26px;color:var(--lab-copy);font-size:14px;line-height:1.7}
+.ws-monitor ol:empty{display:none}
+.ws-monitor li{padding:6px 0;scroll-margin-top:98px}
+.ws-monitor li:last-child{color:var(--lab-green);font-weight:590}
+.ws-monitor [data-step]:not(:empty){border-top:1px dashed var(--lab-rule)}
+.ws-monitor h4{scroll-margin-top:100px}
+.ws-lab .replay-links{display:flex;gap:8px 20px;flex-wrap:wrap}
+.ws-lab .replay-links button{margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+.ws-lab [data-replay-bundle]{font-weight:650}
+.ws-lab [data-run-count]{font-variant-numeric:tabular-nums}
+.ws-switch button[data-solved]::after{content:" ✓";color:var(--lab-green)}
+.ws-finish{border-top:1px solid var(--lab-rule);margin-top:36px;padding:24px 0 8px;scroll-margin-top:52px}
+.ws-finish h3{font-size:21px;margin:0 0 10px}
+.ws-finish p{margin:0 0 12px;line-height:1.7}
+.ws-finish a{color:var(--lab-green);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.ws-more{margin-top:18px;gap:20px}
+.ws-rubric{list-style:none;margin:15px 0 20px;padding:0;border-top:1px solid var(--lab-rule)}
+.ws-rubric li{display:grid;grid-template-columns:164px 1fr;gap:5px 20px;padding:14px 0;border-bottom:1px solid var(--lab-rule);font-size:15px;line-height:1.8}
+.ws-rubric a{font-weight:600;text-decoration:none}
+.ws-rubric a:hover{text-decoration:underline}
+.ws-bridge{margin:16px 0;line-height:1.8}
+.ws-bridge ol,.ws-bridge p{font-size:15px;line-height:1.85;color:var(--lab-copy)}
+.ws-bridge ol{padding-left:1.35em}
+.ws-bridge li+li{margin-top:8px}
+@media(max-width:650px){.ws-rubric li{grid-template-columns:1fr}}
+.ws-course .exp-stage strong,.ws-course .exp-stage span{overflow-wrap:anywhere}
+@media(max-width:790px){
+  .ws-course .exp-heading h1{font-size:18px}
+  .ws-course .exp-heading{gap:8px 14px}
+  .ws-course .exp-heading>span{margin-left:0;width:auto}
+  .ws-course .exp-heading .exp-plan{margin-right:auto}
+  .ws-course .lesson-intro h2{font-size:25px}
+  .ws-course .exp-rail{padding:9px 0}
+  .ws-course .ws-lab .ws-switch button,.ws-course .ws-actions button{padding:8px 10px;font-size:13px}
+  .ws-course .ws-lab{font-size:15px}
+  .ws-json textarea{font-size:16px;padding:10px}
+  .ws-number{margin-right:12px}
+  .ws-course .exp-rail .exp-progress{flex-shrink:0}
+  .ws-course .exp-mobile-nav{min-width:0}
+  .ws-course .ws-finish{scroll-margin-top:85px}
+}

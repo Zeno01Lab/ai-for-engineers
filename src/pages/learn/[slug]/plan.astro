@@ -1,0 +1,8 @@
+---
+import StudyPlan from '../../../components/learn/StudyPlan.astro';
+import {coursePath} from '../../../data/first-experiment';
+export function getStaticPaths(){
+  return coursePath?[{params:{slug:coursePath.id}}]:[];
+}
+---
+<StudyPlan/>

@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "verify": "npm run sync:data && node scripts/verify-knowledge.mjs && node scripts/verify-progress.mjs && node scripts/verify-learning-path.mjs && node scripts/verify-global-map.mjs && node scripts/verify-history.mjs && node scripts/verify-learning.mjs && node scripts/verify-personalize.mjs && npm run check && npm run build && node scripts/verify-build.mjs && node scripts/verify-privacy.mjs",
+    "verify": "npm run sync:data && node scripts/verify-knowledge.mjs && node scripts/verify-progress.mjs && node scripts/verify-learning-path.mjs && node scripts/verify-global-map.mjs && node scripts/verify-history.mjs && node scripts/verify-learning.mjs && node scripts/verify-personalize.mjs && npm run check && npm run build && node scripts/verify-build.mjs && node scripts/verify-first-experiment.mjs && node scripts/verify-workshops.mjs && node scripts/verify-privacy.mjs",
     "drafts": "node scripts/preview-drafts.mjs",
     "check:links": "node scripts/check-external-links.mjs",
     "sync:data": "node scripts/sync-knowledge.mjs",

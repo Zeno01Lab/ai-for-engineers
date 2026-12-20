@@ -1,0 +1,47 @@
+---
+import { designs } from '../../lib/workshop-labs';
+interface Props {kind:string; variant:number}
+const {kind,variant} = Astro.props;
+const split = variant===0?45:38;
+const x=(v:number)=>52+(v-35)*19;
+const y=(v:number)=>201-(v-13)*19;
+---
+{kind==='tree' && <svg role="img" aria-label={'原估不超过 '+split+' 分钟走左叶，超过走右叶。两片叶子分别取实测均值。'} viewBox="0 0 488 156">
+  <path d="M244 44V71H121V107 M244 71H367V107" class="d-line"/>
+  <rect x="131" y="5" width="226" height="44" rx="9"/>
+  <text x="244" y="33">原估 ≤ {split} 分钟？</text>
+  <text x="99" y="93">是</text><text x="389" y="93">否</text>
+  <rect x="37" y="107" width="168" height="39" rx="7"/><rect x="283" y="107" width="168" height="39" rx="7"/>
+  <text x="121" y="132">左叶 · 平均值</text><text x="367" y="132">右叶 · 平均值</text>
+</svg>}
+{kind==='frontier' && <svg role="img" aria-label="候选设置的时间和耗材散点图。横轴为分钟，纵轴为克，点的精确数据列在下表。" viewBox="0 -22 484 291">
+  {[14,16,18,20,22].map(n=><g><path d={'M52 '+y(n)+'H452'} class="d-grid"/><text x="30" y={y(n)+6}>{n}</text></g>)}
+  {[35,40,45,50,55].map(n=><g><path d={'M'+x(n)+' 18V201'} class="d-grid"/><text x={x(n)} y="226">{n}</text></g>)}
+  <path d="M52 15V201H456" class="d-line"/>
+  <text x="68" y="0">耗材（克）</text><text x="244" y="257">打印用时（分钟）</text>
+  {designs.map(d=><g><circle cx={x(d.min)} cy={y(d.g)} r="6"/><text x={x(d.min)+17} y={y(d.g)-6}>{d.id}</text></g>)}
+</svg>}
+{kind==='tokens' && <div class="token-tiles" role="img" aria-label="给定设备、P2、状态三个教学词元，预测下一格">
+  <b>设备</b><b>P2</b><b>状态</b><span>→</span><b>？</b>
+</div>}
+{kind==='attention' && <svg role="img" viewBox="0 0 480 160" aria-label="当前格可以取用前面和当前的值。虚线表示来自未来位置的连接被遮住。">
+  <path class="d-line" d="M84 54Q84 89 230 112M240 54V110"/>
+  <path class="d-grid masked" d="M396 54Q396 89 250 112"/>
+  {['P2','它','未来'].map((s,i)=><g><rect x={28+156*i} y="12" width="112" height="40" rx="7" class:list={{masked:i===2}}/><text x={84+156*i} y="38">{s}</text></g>)}
+  <path class="blocked" d="M334 76l18 18m0-18-18 18"/>
+  <rect x="159" y="110" width="162" height="40" rx="8"/><text x="240" y="136">当前格的输出</text>
+</svg>}
+<style>
+  svg{display:block;width:min(100%,460px);height:auto;margin:16px auto;color:var(--lab-green)}
+  text{font:600 17px system-ui,sans-serif;text-anchor:middle;fill:var(--lab-ink)}
+  rect{fill:var(--lab-fill);stroke:var(--lab-green);stroke-width:1.3}
+  circle{fill:var(--lab-green)}
+  path{fill:none;stroke-width:2;stroke:var(--lab-green)}
+  .d-grid{stroke:var(--lab-rule);stroke-width:1.2}
+  .masked{stroke:var(--lab-hot);stroke-width:1.5;stroke-dasharray:5 5}
+  .blocked{stroke:var(--lab-hot);stroke-width:3}
+  .token-tiles{display:flex;gap:8px;align-items:center;justify-content:center;margin:20px auto;color:var(--lab-green)}
+  .token-tiles b{background:var(--lab-fill);border:1px solid var(--lab-rule);padding:8px clamp(5px,2vw,24px);border-radius:7px}
+  .token-tiles b:last-child{border:1px dashed var(--lab-hot);color:var(--lab-hot)}
+  @media(max-width:500px){text{font-size:19px}.token-tiles{font-size:14px;gap:5px}}
+</style>

@@ -1,20 +1,120 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Printer from '../components/learn/Printer.astro';
+import WorkshopLinks from '../components/learn/WorkshopLinks.astro';
 import { href } from '../lib/content';
+import { coursePath, courseUrl, planUrl, stages } from '../data/first-experiment';
 ---
-<Layout>
-<section class="hero quiet-hero">
-<div><span class="eyebrow">AI FOR ENGINEERS</span><h1>看清 AI 全局。<br />开始你的<em>下一步。</em></h1><p class="intro">用地图定位，用课程学习，逐步点亮知识。</p><div class="actions"><a class="button" href={href('map/')}>Explore map · 查看全图 →</a><a class="text-link" data-home-next href={href('learn/engineering-ai-foundations/#level-first-step')}>Start learning · 从 5 分钟开始 →</a></div><p class="hero-note" data-home-progress>English-first terms · 中英术语 / 公开课程与资料</p></div>
-<a class="hero-experiment overview-preview" href={href('map/')} aria-label="Open AI Knowledge Map · 打开知识全图"><div class="map-label"><span>Knowledge Map · 知识地图</span><span class="tag">39 concepts</span></div><svg viewBox="0 0 440 230" role="img" aria-label="知识地图入口示意"><g fill="none" stroke="var(--line)" stroke-width="2"><path d="M220 110L90 55M220 110L350 55M220 110L90 175M220 110L350 175"/></g><g fill="var(--soft)" stroke="var(--line)"><rect x="15" y="26" width="150" height="58" rx="9"/><rect x="275" y="26" width="150" height="58" rx="9"/><rect x="15" y="146" width="150" height="58" rx="9"/><rect x="275" y="146" width="150" height="58" rx="9"/><rect x="154" y="87" width="132" height="46" rx="9" fill="var(--surface)" stroke="var(--accent)"/></g><g fill="var(--ink)" font-size="13" text-anchor="middle"><text x="90" y="60">Tasks · 任务</text><text x="350" y="60">Models · 模型</text><text x="90" y="180">Foundations · 基础</text><text x="350" y="180">Systems · 系统</text><text x="220" y="115">Artificial Intelligence</text></g></svg><div class="experiment-footer"><span>入口示意</span><strong>展开完整地图 ↗</strong></div></a>
-</section>
-<section class="home-shortcuts" aria-label="Explore · 探索"><a href={href('learn/')}><strong>Learning Paths</strong><span>学习路径 · 选择目标 →</span></a><a href={href('map/?view=history#view-history')}><strong>AI History</strong><span>历史演进 · 查看全图 →</span></a><a href={href('resources/')}><strong>Resources</strong><span>名校视频课与资料 →</span></a></section>
-<p class="secondary-entry"><a href={href('learn/personalize/')}>Personalize my path · 按目标与时间定制路径 →</a></p>
+<Layout description={coursePath ? '工程师的第一个 AI 实验。从三份 3D 打印订单出发，用八个有视频和练习的关卡学习预测、验证和模型训练。' : undefined}>
+  {coursePath ? <Fragment>
+  <section class="first-lab-home">
+    <div class="first-lab-copy">
+      <p class="course-facts"><span>零基础入门</span> 8 关　约 4 小时　无需编程</p>
+      <h1>工程师的<br/>第一个 AI 实验</h1>
+      <p class="home-scenario">3D 打印机只剩 <b>60 分钟</b>可用。软件估计要 64 分钟，模型说只需 59 分钟。你会按下开始吗？</p>
+      <div class="first-links">
+        <a class="home-cta" data-home-next href={href(courseUrl+'#level-first-step')}>从 5 分钟挑战开始</a>
+        <a href={href('map/')}>查看知识地图 ↗</a>
+      </div>
+      <p data-home-progress>每关配有视频选段、动手练习和参考答案。</p>
+      <div class="course-extras"><a class="course-plan" href={href(planUrl)}>查看八关视频与练习清单 →</a><a class="course-plan" href="#workshops">三个进阶方向 ↓</a></div>
+    </div>
+    <a class="home-art" href={href(courseUrl+'#level-first-step')} aria-label="用 3D 打印订单做第一道题"><Printer/></a>
+  </section>
+  <section class="home-syllabus">
+    <header><h2>八关怎么学</h2><a href={href('learn/')}>全部学习路径 ↗</a></header>
+    <div class="syllabus-list">
+      {[stages.slice(0,5),stages.slice(5)].map((part,index)=><div>
+        <h3>{index===0?'先验证一次预测':'再看模型怎样学习'}<small>约 2 小时</small></h3>
+        {part.map(s=><a href={href(courseUrl+'#level-'+s.id)} data-home-unit={s.id}>
+          <span>{String(stages.indexOf(s)+1).padStart(2,'0')}</span>
+          <strong>{s.name}</strong><span>{s.question}</span><small>{s.total} 分</small>
+        </a>)}
+        {index===1 && <a class="more-ideas" href={href(courseUrl+'#extensions')}><strong>学完之后</strong>选模型、做实验或搭建 Agent ↗</a>}
+      </div>)}
+    </div>
+  </section>
+  <WorkshopLinks/>
+  </Fragment> : <section class="hero">
+    <h1>AI for Engineers</h1>
+    <div class="first-links"><a href={href('learn/')}>选择学习路径 →</a><a href={href('map/')}>查看知识地图 ↗</a></div>
+  </section>}
+  <nav class="home-more" aria-label="更多学习资源">
+    <a href={href('map/?view=history#view-history')}>AI 历史演进</a>
+    <a href={href('resources/courses/')}>名校视频课</a>
+    <a href={href('tutorials/')}>教程与方法图鉴</a>
+    <a href={href('learn/personalize/')}>定制学习路径</a>
+  </nav>
 </Layout>
 <script>
-import {readLearningProgress} from '../lib/storage/progress-store';
-import {pathState} from '../lib/path-state.mjs';
-import steps from '../data/learning-path.json';
-import paths from '../data/learning/paths.json';
-function resume(){const profile=readLearningProgress();if(!Object.keys(profile.unitStatus).length)return;const state=pathState(steps,profile.unitStatus),path=paths.find(p=>p.id===profile.selectedPath)||paths[0];if(!path)return;const next=path.unitIds.map(id=>steps.find(s=>s.id===id)!).find(s=>!path.optionalUnitIds.includes(s.id)&&state.ready.has(s.id));const link=document.querySelector<HTMLAnchorElement>('[data-home-next]')!;link.href=`${import.meta.env.BASE_URL}learn/${path.id}/${next?'#level-'+next.id:''}`;link.textContent=next?`Continue · 继续：${next.titleEn} →`:'Choose next topic · 选择下一步 →';document.querySelector('[data-home-progress]')!.textContent=`${state.lit.size}/39 concepts covered · 已覆盖知识点`;}
-resume();addEventListener('pageshow',resume);addEventListener('storage',resume);
+  import {readLearningProgress} from '../lib/storage/progress-store';
+  import {pathState} from '../lib/path-state.mjs';
+  import steps from '../data/learning-path.json';
+  import paths from '../data/learning/paths.json';
+  function resume() {
+    const link=document.querySelector<HTMLAnchorElement>('[data-home-next]');
+    if(!link) return;
+    const profile=readLearningProgress();
+    const state=pathState(steps,profile.unitStatus);
+    const course=paths.find(p=>p.id==='engineering-ai-first-experiment')!;
+    const path=paths.find(p=>p.id===profile.selectedPath)||course;
+    const next=path.unitIds.map(id=>steps.find(s=>s.id===id)!).find(s=>!path.optionalUnitIds.includes(s.id)&&state.ready.has(s.id));
+    const progress=document.querySelector<HTMLElement>('[data-home-progress]')!;
+    const fresh=!Object.keys(profile.unitStatus).length;
+    const target=fresh ? course : path;
+    const slug=fresh?'#level-first-step':next?'#level-'+next.id:target===course?'#extensions':'';
+    link.href=import.meta.env.BASE_URL.replace(/\/$/,'')+'/learn/'+target.id+'/'+slug;
+    link.textContent=fresh?'从 5 分钟挑战开始':next?'继续 · '+next.titleZh:'选择下一步';
+    progress.textContent=fresh?'每关配有视频选段、动手练习和参考答案。':path.title.zh+' · 已覆盖 '+path.unitIds.filter(id=>state.active.has(id)).length+' / '+path.unitIds.length+' 关';
+    document.querySelectorAll<HTMLElement>('[data-home-unit]').forEach(node=>{
+      node.classList.toggle('done',state.active.has(node.dataset.homeUnit));
+    });
+  }
+  resume();addEventListener('pageshow',resume);addEventListener('storage',resume);
 </script>
+<style>
+  .first-lab-home{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:32px;padding:51px 0 56px}
+  .first-lab-copy{padding:0 0 0 3px}
+  .course-facts{display:flex;gap:14px;font-size:13px;color:var(--muted);align-items:center;margin-bottom:23px}
+  .course-facts span{font-weight:650;color:var(--accent);padding:3px 10px;background:var(--soft);border-radius:5px}
+  .first-lab-home h1{font-size:clamp(43px,5.2vw,70px);line-height:1.16;letter-spacing:-.055em;margin:0 0 23px;font-weight:730;color:var(--ink)}
+  .home-scenario{font-size:clamp(16px,1.42vw,19px);line-height:1.83;max-width:24em;text-wrap:pretty}
+  .first-links,.home-more,.home-syllabus header,.syllabus-list h3{display:flex;align-items:center;flex-wrap:wrap}
+  .first-links{gap:21px;margin-top:26px;font-weight:600;color:var(--accent);font-size:15px}
+  .home-cta{display:inline-flex;gap:22px;padding:14px 21px;align-items:center;color:var(--bg);background:var(--accent);border-radius:7px}
+  .home-cta::after{content:'›';font-size:22px;line-height:1}
+  .home-cta:hover{color:var(--bg);filter:brightness(1.12)}
+  [data-home-progress]{font-size:13px;color:var(--muted);margin:14px 0 0}
+  .course-plan{display:inline-block;font-size:14px;color:var(--accent);margin-top:7px;text-decoration:underline;text-underline-offset:4px}
+  .course-extras{display:flex;column-gap:20px;flex-wrap:wrap}
+  .home-art{display:block;color:var(--accent)}
+  .home-art :global(svg){width:100%;height:auto}
+  .home-syllabus{padding:30px 0;border-top:1px solid var(--line)}
+  .home-syllabus header,.syllabus-list h3{justify-content:space-between}
+  .home-syllabus h2{font-size:26px;margin:0}
+  .home-syllabus header a,.home-more a{color:var(--accent);font-size:14px}
+  .syllabus-list{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:24px 0 20px}
+  .syllabus-list h3{font-size:17px;color:var(--accent);margin:0 0 8px}
+  .syllabus-list a{display:grid;grid-template-columns:24px 6.3em 1fr auto;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .syllabus-list a span:first-child,.syllabus-list small{font-size:12px;color:var(--muted);font-weight:400}
+  .syllabus-list .done span:first-child{font-size:0}
+  .syllabus-list .done span:first-child::before{content:'✓';font-size:14px;color:var(--accent)}
+  .syllabus-list .more-ideas{display:flex;flex-wrap:wrap;background:var(--soft);margin-top:16px;padding:16px 18px;border-radius:8px;color:var(--accent);border:none}
+  .home-more{gap:13px 32px;margin-bottom:24px}
+  .home-more a:hover,.home-syllabus header a:hover,.first-links a:not(.home-cta):hover{text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:1000px){.first-lab-home{grid-template-columns:1fr .92fr;gap:18px}.syllabus-list a:not(.more-ideas){grid-template-columns:24px 1fr auto;gap:2px 8px}.syllabus-list a span:nth-child(3){grid-column:2 / -1;grid-row:2}.syllabus-list a small{grid-area:1/3}}
+  @media(max-width:740px){
+    .first-lab-home{display:flex;flex-direction:column;align-items:stretch;padding:22px 0 16px;gap:10px}
+    .first-lab-copy{padding:0}
+    .first-lab-home h1{font-size:clamp(39px,9.2vw,56px);margin:0 0 13px}
+    .first-lab-home h1 br{display:none}
+    .course-facts{margin-bottom:16px;font-size:12px}
+    .first-links{margin-top:16px;gap:15px;font-size:14px}
+    .home-cta{gap:10px;padding:12px 15px}
+    .home-art{width:min(94%,380px);margin:0 auto}
+    .syllabus-list{grid-template-columns:1fr;gap:26px}
+    .home-syllabus h2{font-size:22px}
+    .home-syllabus{padding:23px 0 15px}
+  }
+  @media(max-width:520px){.first-lab-home h1 br{display:block}.home-scenario{max-width:none}}
+</style>

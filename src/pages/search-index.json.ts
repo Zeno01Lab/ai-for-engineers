@@ -2,6 +2,8 @@ import { articles, algorithms, resources, href } from '../lib/content';
 import { knowledgeMap } from '../lib/global-map';
 import steps from '../data/learning-path.json';
 import paths from '../data/learning/paths.json';
+import {coursePath, courseUrl, planUrl, stages} from '../data/first-experiment';
+import {badge,workshops} from '../data/workshops';
 import { historyNodes } from '../lib/history';
 export async function GET() {
   const [notes, atlas, links] = await Promise.all([articles(), algorithms(), resources()]);
@@ -13,6 +15,13 @@ export async function GET() {
     {title:'教程与实践',description:'基础教程、演示与方法图鉴',url:href('tutorials/'),kind:'导航',tags:['教程','Python','实践']},
     {title:'Learning Path · 学习路径',description:'外部课程选读、前置关系与平级分支，完成关卡点亮地图',url:href('learn/'),kind:'导航',tags:['路径','进阶']},
     ...paths.map(p=>({title:p.title.en+' · '+p.title.zh,description:p.description,url:href(`learn/${p.id}/`),kind:'学习路径',tags:[p.goal,'路径']})),
+    ...stages.map((s,i)=>({title:'第 '+(i+1)+' 关 · '+s.name+' · '+s.unit.titleEn,description:s.question+' '+s.takeaway,url:href(courseUrl+'#level-'+s.id),kind:'零基础实验',tags:['3D 打印','练习',s.watch.label,s.watch.provider]})),
+    ...(coursePath ? [{title:'八关视频与练习清单',description:'按关卡查看课程视频选段、学习目标、动手任务和时间安排。',url:href(planUrl),kind:'课程清单',tags:['零基础','打印','第一课']}] : []),
+    ...(coursePath?workshops:[]).flatMap(w=>[
+      {title:w.name+' · '+w.english,description:w.deliver,url:href(w.url),kind:'应用练习',tags:[w.title,'进阶']},
+      {title:w.name+' · 视频与练习清单',description:w.time,url:href(w.plan),kind:'课程清单',tags:['打印','时间安排']},
+      ...w.lessons.map((s,i)=>({title:badge(w,i)+' · '+s.name+' · '+s.english,description:s.question+' '+s.goal,url:href(w.url+'#level-'+s.id),kind:'应用关卡',tags:[w.name,s.watch.label,s.watch.provider,s.task]}))
+    ]),
     ...steps.map(s=>({title:s.title,description:s.materials[0].scope,url:href(`learn/#level-${s.id}`),kind:'学习关卡',tags:[s.camp,s.materials[0].label]})),
     ...notes.map(e => ({title:e.data.title,description:e.data.description,url:href(`notes/${e.id}/`),kind:'文章',tags:e.data.tags})),
     ...knowledgeMap.nodes.map(n=>({title:n.fullLabel||n.label,description:n.description,url:href(`map/?view=structure&node=${n.id}#view-structure`),kind:'地图概念',tags:[n.group,n.subtitle]})),

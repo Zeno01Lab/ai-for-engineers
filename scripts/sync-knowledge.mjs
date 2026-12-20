@@ -1,4 +1,5 @@
 import {readFile,readdir,writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
 import {parse} from 'yaml';
 import {validateKnowledge} from '../src/lib/knowledge/validate.mjs';
 const json=async p=>JSON.parse(await readFile(p,'utf8'));
@@ -16,4 +17,4 @@ export async function syncKnowledge(){
  console.log(`PASS: canonical schemas and references — ${concepts.length} concepts, ${data.resources.length} resources, ${steps.length} units, ${data.paths.length} curated paths; ${data.events.length}/${data.historyRelations.length} history evidence retained.`);
  return data;
 }
-if(process.argv[1]?.endsWith('/sync-knowledge.mjs')||process.argv[1]==='scripts/sync-knowledge.mjs')await syncKnowledge();
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await syncKnowledge();

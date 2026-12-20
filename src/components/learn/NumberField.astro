@@ -1,0 +1,9 @@
+---
+interface Props { name: string; label: string; suffix?: string; integer?: boolean }
+const {name, label, suffix='', integer=false} = Astro.props;
+---
+<label class="try-number">
+  <span>{label}</span>
+  <span><input type="number" name={name} aria-label={label} autocomplete="off" required
+    step={integer ? 1 : 'any'} min={integer ? 0 : undefined} placeholder="?" />{suffix}</span>
+</label>

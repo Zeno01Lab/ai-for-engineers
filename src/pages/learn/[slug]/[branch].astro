@@ -1,0 +1,136 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import {href} from '../../../lib/content';
+import {coursePath,courseUrl} from '../../../data/first-experiment';
+import {workshops, badge, type Workshop} from '../../../data/workshops';
+import CourseFilm from '../../../components/learn/CourseFilm.astro';
+import WorkshopLab from '../../../components/learn/WorkshopLab.astro';
+import WorkshopPolicy from '../../../components/learn/WorkshopPolicy.astro';
+import '../../../styles/experiment.css';
+import '../../../styles/workshops.css';
+
+export function getStaticPaths(){
+  const slug=coursePath?.id;
+  return slug?workshops.map(w=>({params:{slug,branch:w.id},props:{w}})):[];
+}
+interface Props{ w:Workshop }
+const {w}=Astro.props;
+const lessons=w.lessons;
+const start=href(courseUrl+'#level-'+w.start);
+const choose=href(courseUrl+'#extensions');
+const number=(i:number)=>String(i+1).padStart(2,'0');
+const other=workshops.filter(t=>t.id!==w.id);
+const playLabel=w.id==='agents'?'本地模拟 · 无需 API 密钥':'合成数据 · 无需编程';
+---
+<Layout title={w.name+' · 应用练习'} description={w.deliver}>
+<div class="exp-course ws-course" data-workshop={w.id}>
+  <header class="exp-heading">
+    <a href={choose}>‹ 三个应用方向</a>
+    <h1>{w.name}</h1>
+    <span>{lessons.length} 关 · 约 {w.hours} 小时 · {playLabel}</span>
+    <a class="exp-plan" href={href(w.plan)}>视频与练习清单 ↗</a>
+  </header>
+  <noscript>可以按顺序阅读讲解、题目与参考答案。分步模拟、答题检查和进度记录需要 JavaScript。</noscript>
+  <div class="exp-layout">
+    <aside class="exp-rail">
+      <div class="exp-progress">
+        <div><strong data-count>已覆盖 0 / {lessons.length}</strong><a data-next href={'#level-'+lessons[0].id}>从第一关开始</a></div>
+        <progress aria-label={w.name+'进度'} max={lessons.length} value="0"></progress>
+      </div>
+      <nav class="exp-index" aria-label={w.name+'目录'}>
+        {lessons.map((s,i)=><Fragment>
+          {s.groupTitle && <p>{s.groupTitle}<span>{lessons.filter(l=>l.group===s.group).reduce((total,l)=>total+l.total,0)} 分</span></p>}
+          <a href={'#level-'+s.id} data-lesson-link={s.id}>
+            <span>{number(i)}</span><strong>{s.name}</strong><small>{s.total} 分</small>
+          </a>
+        </Fragment>)}
+        <a class="exp-branch-link" href="#finish">结课任务与记录表 <span>↓</span></a>
+      </nav>
+      <label class="exp-mobile-nav"><span>前往</span>
+        <select data-mobile-lesson aria-label="切换关卡">
+          {lessons.map((s,i)=><option value={s.id}>{number(i)}　{s.name}</option>)}
+        </select>
+      </label>
+      <div class="exp-settings"><a href={start}>复习先修课</a><a href={href(w.sheet)} download>记录表 ↓</a></div>
+    </aside>
+    <div class="exp-stage">
+      {lessons.map((s,i)=><article class="lesson-sheet" data-panel={s.id} id={'level-'+s.id} tabindex="-1">
+        <header class="lesson-intro">
+          <div class="lesson-meta"><span>第 {number(i)} 关</span><span lang="en">{s.english}</span>
+            <small>看与读 {s.read} 分钟　动手 {s.practice} 分钟</small>
+          </div>
+          <h2>{s.question}</h2>
+          <p>{s.lead}</p>
+          <nav aria-label={badge(w,i)+' 学习步骤'}>
+            <a href={'#film-'+s.id}>看视频</a><a href={'#idea-'+s.id}>读原理</a><a href={'#try-'+s.id}>做练习</a><a href={'#check-'+s.id}>换题自测</a>
+          </nav>
+        </header>
+        <section class="exp-watch" id={'film-'+s.id}><CourseFilm clip={s.watch}/></section>
+        <section class="exp-explain" id={'idea-'+s.id}>
+          <h3>{s.name} · <span lang="en">{s.english}</span></h3>
+          <p>{s.principle}</p><p>{s.example}</p>
+          {s.id==='attention' && <details class="ws-bridge">
+            <summary>把前三关连起来 · 一个词元是怎么生成的？</summary>
+            <ol>
+              <li><strong>把文字变成向量。</strong>分词器拆出词元，模型为它们查出嵌入向量，并在计算中加入位置关系。</li>
+              <li><strong>读前文。</strong>注意力把相关位置的信息汇到当前格。前馈网络再处理每一格的表示。这样的计算会重复多层。</li>
+              <li><strong>挑下一个词元。</strong>把最后一格的向量换成词表中各候选的分数，用 softmax 转成总和为 1 的概率。可以取最高分，也可以按概率抽取。</li>
+              <li><strong>接着生成。</strong>把新词元接到末尾，再算下一个，遇到结束标记或长度上限就停。训练时能用原文核对下一格并更新参数，普通生成时参数保持不变。</li>
+            </ol>
+          </details>}
+          <div class="exp-references">
+            <a href={s.reading.url} target="_blank" rel="noreferrer">{s.reading.title} ↗</a>
+            <a href={href('learn/#level-'+s.unit)}>原单元与资料</a>
+          </div>
+        </section>
+        <section class="exp-try" id={'try-'+s.id}>
+          <WorkshopLab lesson={s}/>
+          {s.id==='dispatch' && <WorkshopPolicy/>}
+          {s.id==='acquire' && <details class="ws-bridge">
+            <summary>做完两轮再看 · 随机试三次能得到什么？</summary>
+            <p>如果从同一批五项中等概率抽三项、不放回，共有 10 种组合。用同一组预设的模拟结果复算，每组仍只有三次机会，不合格也扣一次。</p>
+            <p>6 组含 D，最佳合格值为 15 分钟。其余组合里 3 组含 A，最佳为 12 分钟。剩下的 B、C、E 只能选 C，节省 11 分钟。10 组平均为 (6 × 15 + 3 × 12 + 11) ÷ 10 = 13.7 分钟。</p>
+            <p>和两个权重下的结果比一比。这里能列全所有组合，是因为题目事先给定了五个候选的模拟结果。换一张表、换一组噪声，排序都可能改变。</p>
+          </details>}
+        </section>
+        <section class="lesson-end" id={'check-'+s.id}>
+          <h3>换个条件，判断还成立吗？</h3>
+          <p>{s.transfer}</p><details><summary>对照思路</summary><p>{s.resolution}</p></details>
+          <div class="self-check">
+            <div class="lesson-where"><span data-current-status>未记录</span><small>自评 · 只记本方向的进度</small></div>
+            <label><input type="checkbox" data-review/>{s.check}</label>
+            <div class="exp-save">
+              <button type="button" class="exp-action" data-save-status="done" disabled>确认完成</button>
+              <button type="button" data-save-status="started">标为学习中</button>
+              <button type="button" data-save-status="prior" disabled>已有基础</button>
+              <button type="button" data-save-status="undo" hidden>撤销记录</button>
+            </div>
+          </div>
+          <nav class="lesson-move" aria-label={badge(w,i)+' 前后导航'}>
+            {i>0 ? <a href={'#level-'+lessons[i-1].id}>‹ {lessons[i-1].name}</a>:<a href={choose}>‹ 其他方向</a>}
+            {i+1<lessons.length?<a href={'#level-'+lessons[i+1].id}>下一关 · {lessons[i+1].name} ›</a>:<a href="#finish">查看结课任务 ›</a>}
+          </nav>
+        </section>
+      </article>)}
+      <section id="finish" class="ws-finish">
+        <h3>结课任务 · {w.assignment.title}</h3>
+        <p>用本方向的虚构订单填一份记录表。写完后，按下面三项检查自己的结论。</p>
+        <ol class="ws-rubric">
+          {w.criteria.map(c=><li>
+            <a href={'#try-'+c.id}>{w.code}{number(c.number-1)}　{c.name} ↗</a>
+            <span>{c.text}</span>
+          </li>)}
+        </ol>
+        <a href={href(w.sheet)} download>下载空白记录表 · Markdown ↓</a>
+        <nav class="ws-more" aria-label="另外两个方向">{other.map(t=><a href={href(t.url)}>{t.name} →</a>)}</nav>
+      </section>
+    </div>
+  </div>
+  <p data-path-message aria-live="polite" role="status"></p>
+  <footer class="exp-foot">
+    <p>虚构订单，全部练习在当前页面运行。模拟不会读写任何设备。视频在新窗口打开，请在标记的结束时间暂停。只读中文讲解也能完成练习。</p>
+    <p>自评记录保存在本浏览器，与入门八关、知识地图及其进度导出分开。练习输入不保存，翻页与答题不会自动标记完成。</p>
+  </footer>
+</div>
+</Layout>
+<script>import '../../../scripts/workshops';</script>

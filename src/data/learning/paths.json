@@ -1,5 +1,36 @@
 [
   {
+    "id": "engineering-ai-first-experiment",
+    "title": {
+      "en": "The First AI Experiment",
+      "zh": "工程师的第一个 AI 实验"
+    },
+    "goal": "evaluate-and-explain-a-prediction",
+    "description": "从 3D 打印排期出发，在八个小实验中学会预测、验证和训练。零基础可学，全程无需安装软件。",
+    "unitIds": [
+      "first-step",
+      "first-prediction",
+      "basecamp",
+      "first-category",
+      "experiment-design",
+      "vectors",
+      "gradient",
+      "neural-camp"
+    ],
+    "parallelGroups": [
+      [
+        "basecamp",
+        "first-category"
+      ],
+      [
+        "experiment-design",
+        "vectors"
+      ]
+    ],
+    "optionalUnitIds": [],
+    "entryConceptIds": []
+  },
+  {
     "id": "engineering-ai-foundations",
     "title": {
       "en": "General AI Foundations",

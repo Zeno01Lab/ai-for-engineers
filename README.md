@@ -1,14 +1,34 @@
 # AI for Engineers
 
-English-first AI knowledge maps, university video courses and prerequisite-based learning paths, with Chinese support. Built with Astro and static files.
+A first AI experiment for engineers, bilingual knowledge maps, university video courses and prerequisite-based learning paths. Built with Astro and static files.
 
 **ONE KNOWLEDGE BASE · MULTIPLE LEARNING PATHS · PERSONALIZED LEARNING PROGRESS**
 
 - Knowledge Map: 39 concepts; AI History: 34 events and 24 typed relationships with original evidence retained.
-- Learning Paths: 33 shared units and two generic curated paths; prerequisites and parallel branches are separate from history and concept connections.
-- University Video Courses: seven public Stanford, MIT and Berkeley course entries; 20 units include selected video excerpts. The checked CMU archival recordings require login. Durations describe unit excerpts/tasks, not entire courses.
+- The three curated paths share 33 units. Learning prerequisites and parallel branches are separate from historical and conceptual connections.
+- Seven university course entries cover Stanford, MIT and Berkeley. 27 shared units include selected videos. The checked CMU archival recordings require login.
 - Personalization: anonymous browser-memory intake prepares profile.json and a Codex request. The downloadable kit includes public source, an unchanged personalization Skill, templates and validators. No online AI generation or personal-path import is currently provided.
 - Local progress: explicit checkpoints, known-unit declarations, shared progress, undo, safe export/import; no account, server, tracking or cloud sync.
+
+## The first AI experiment
+
+Start at `/learn/engineering-ai-first-experiment/` or open its `plan/` page for a printable list of eight lessons. The first five cover prediction and decision costs. The last three cover feature vectors, gradient descent and a neural network. A synthetic 3D printing example runs through both sessions. The estimates allow 123 minutes for selected viewing and reading plus 117 minutes for practice, with optional branches timed separately.
+
+The course uses `src/data/first-experiment.ts` for teaching prompts and video positions. Edit shared URLs in the resource registry. The worked examples and both CSV files use `src/lib/print-lab.mjs`. Learners can fill out `public/worksheets/printing-decision.md` offline. Opening a lesson or checking an answer leaves progress unchanged. This course adds no account or external inference service.
+
+## Choose one application
+
+The eight introductory lessons lead to three optional workshops under `/learn/engineering-ai-first-experiment/`. Each has a printable `plan/`, links to original video segments, a Chinese explanation, interactive practice, hints, worked answers, a transfer question and a Markdown worksheet.
+
+| Route | Suggested starting point | Lessons | Watch and read | Practice | Final work |
+| --- | --- | --- | --- | --- | --- |
+| `models/` | After lesson 6 | 4 | 40 min | 80 min | A held-out comparison and adoption decision |
+| `optimize/` | After lesson 5 | 4 | 45 min | 75 min | Two three-trial searches and a feasible trade-off |
+| `agents/` | After lesson 8 | 10 | 113 min | 187 min | An assistant evaluation with four simulated booking traces |
+
+The 18 lessons reuse concepts from the shared catalog. The optional policy exercise adds about ten minutes. Learners can complete the exercises without an API key. All service replies, timings and observations are synthetic. Browser storage holds only explicitly selected workshop statuses, separate from the eight lessons and the main progress export. Replay downloads contain fixed exercise records. Entered answers are discarded on reload.
+
+Edit `src/data/workshops.ts` for lesson content and time ranges. The lab routines live in `src/lib/workshop-labs.ts`, `src/lib/workshop-sim.ts` and `src/lib/agent-policy.ts`. Run `npm run verify` after any edits, including changes to `public/worksheets/`.
 
 ## Run locally
 
@@ -49,4 +69,4 @@ See CONTENT_GUIDE.md, CONTRIBUTING.md, MAINTAINING.md and docs/VIDEO_AND_PERSONA
 
 ## Verification limits
 
-Course pages/links were checked on 2026-10-10; every lecture's playback has not been certified. Browser layout, Safari fullscreen/touch, clipboard and downloads still require real-browser QA. Public publication is complete only after the GitHub remote Actions run and live Pages URL are verified; preparing this source is not a deployment.
+The original course catalog was reviewed on 2026-10-10. The introductory links and Stanford chapter positions were checked on 2026-12-19. Workshop video titles, providers and durations were checked on 2026-12-20. Full playback, regional access, physical printers and Safari touch gestures remain unverified. Timings are estimates. Local checks cover exercise calculations, agreement between plans and lessons, and built file structure. Publishing requires a separate decision.

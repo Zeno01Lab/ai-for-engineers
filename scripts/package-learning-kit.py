@@ -35,7 +35,7 @@ This is public learning content and an unchanged copy of the existing personaliz
 
 The questionnaire prepares inputs; it does not run online AI. Generating a plan never marks learning complete. The website's progress import accepts learning records, not plan.json. Reuse concept/resource/unit IDs and only unit prerequisites to impose order. If cloud AI is used, submitted profiles/excerpts can reach that service even when files are saved locally.
 
-Video links were checked against official course pages on 2026-10-10; playback, network availability and every lecture have not been tested. Video selections refer to task excerpts, not full course durations. CMU archival recordings require login. No GitHub push or deployment is part of this kit.
+The course catalog was reviewed on 2026-10-10. The first experiment's video links and Stanford chapter positions were checked on 2026-12-19. The three optional workshops add 18 practice lessons. Their video titles, providers and durations were checked on 2026-12-20. Full playback and regional availability remain unverified. Viewing times refer to selected material. CMU archival recordings require login. This kit runs locally.
 
 To reduce archive size, this bundle excludes its own download ZIP from the copied website. To restore that download link when building this copy, copy the original ai-learning-kit.zip to ai-for-engineers-site/public/downloads/ai-learning-kit.zip before running npm run verify. Do not rebuild a kit from a personalized source tree.
 '''

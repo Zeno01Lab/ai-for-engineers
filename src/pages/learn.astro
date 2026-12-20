@@ -1,14 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Heading from '../components/Heading.astro';
 import LearningJourney from '../components/learn/LearningJourney.astro';
+import WorkshopLinks from '../components/learn/WorkshopLinks.astro';
 import paths from '../data/learning/paths.json';
+import {courseId,coursePath,courseUrl} from '../data/first-experiment';
 import {href} from '../lib/content';
 ---
-<Layout wide title="Learning Paths · 学习路径" description="选择学习目标，从五分钟开始。">
-<Heading eyebrow="LEARNING PATHS" title="Choose a learning path." description="选择一个目标。已有学习进度会保留。"/>
-<p class="secondary-entry"><a class="button" href={href('learn/personalize/')}>Personalize my path · 定制我的路径 →</a> <a class="text-link" href={href('resources/courses/')}>University video courses · 名校视频课程 →</a></p>
-<div class="path-hall">{paths.map(p=><a class="path-hall-card" href={href(`learn/${p.id}/`)}><span class="eyebrow">{p.unitIds.length} CHECKPOINTS · 选读关卡</span><h2>{p.title.en}<small>{p.title.zh}</small></h2><p>{p.description}</p><span data-curated-path-count={p.id}>0/{p.unitIds.length} recorded · 已记录</span><strong>Open path · 打开路径 →</strong></a>)}</div>
+<Layout wide title="Learning Paths · 学习路径" description="从零开始做一个可验证的 AI 实验，或按学习目标选择现有课程。">
+<div class="path-choice">
+  <header><h1>选择学习路径</h1><a href="#curriculum-library">全部课程与先修关系 ↓</a></header>
+  {coursePath && <a class="featured-path" href={href(courseUrl)}>
+    <div><span>零基础起步　·　8 关，约 4 小时</span>
+      <h2>{coursePath.title.zh}</h2><p>{coursePath.description}</p>
+      <p>看视频选段，动手改一个条件，再核对判断。每关都可以单独打开。</p>
+    </div>
+    <div><strong>开始实验 ›</strong><small data-curated-path-count={courseId}>0/8 已覆盖</small></div>
+  </a>}
+</div>
+{coursePath && <WorkshopLinks/>}
+<div class="path-hall">{paths.filter(p=>p.id!==courseId).map(p=><a class="path-hall-card" href={href('learn/'+p.id+'/')}><span class="eyebrow">{p.unitIds.length} CHECKPOINTS · 选读关卡</span><h2>{p.title.en}<small>{p.title.zh}</small></h2><p>{p.description}</p><span data-curated-path-count={p.id}>0/{p.unitIds.length} recorded · 已记录</span><strong>Open path · 打开路径 →</strong></a>)}</div>
+<p class="secondary-entry"><a class="text-link" href={href('learn/personalize/')}>按目标定制路径</a>　 <a class="text-link" href={href('resources/courses/')}>名校视频课程</a></p>
 <section class="curriculum-library" id="curriculum-library" aria-label="Full curriculum · 完整课程"><LearningJourney compactCatalog/></section>
 <p class="secondary-entry"><a href={href('start/#practice')}>Practice · 入门实验</a> · <a href={href('tutorials/')}>Tutorials · 教程与方法图鉴</a></p>
 </Layout>
+<style>
+  .path-choice{max-width:1200px;margin:38px auto 0}
+  .path-choice header,.featured-path{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .path-choice h1{font-size:clamp(29px,3.4vw,44px);margin:0}
+  .path-choice header a,.featured-path span,.featured-path small{font-size:13px}
+  .featured-path{margin-top:25px;padding:clamp(20px,3vw,36px);border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+  .featured-path:hover{border-color:var(--accent)}
+  .featured-path h2{font-size:clamp(24px,2.6vw,32px);margin:8px 0}
+  .featured-path p{margin:0;max-width:44em}
+  .featured-path span{font-weight:600;color:var(--accent)}
+  .featured-path>div+div{display:flex;flex-flow:column;align-items:center;gap:8px}
+  .featured-path strong{font-size:16px;background:var(--accent);color:var(--bg);padding:12px 24px;border-radius:8px}
+  @media(max-width:760px){.path-choice{margin-top:22px}.featured-path>div+div{flex-flow:row wrap;gap:12px}}
+</style>

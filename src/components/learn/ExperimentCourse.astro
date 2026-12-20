@@ -1,0 +1,163 @@
+---
+import { href } from '../../lib/content';
+import { coursePath, stages, planUrl } from '../../data/first-experiment';
+import { badge, workshops } from '../../data/workshops';
+import WorkshopMark from './WorkshopMark.astro';
+import steps from '../../data/learning-path.json';
+import PathGraph from './PathGraph.astro';
+import ProgressControls from './ProgressControls.astro';
+import OrderLab from './OrderLab.astro';
+import CourseFilm from './CourseFilm.astro';
+import '../../styles/path.css';
+import '../../styles/experiment.css';
+const path = coursePath!;
+const scope = stages.map(s=>({...s.unit,optional:false}));
+const pad = (n:number)=>String(n).padStart(2,'0');
+const titleFor = (id:string) => steps.find(s=>s.id===id)!.titleZh;
+const first = '#level-' + scope[0].id;
+---
+<div class="exp-course" data-learning-path data-experiment data-current-learning-path={path.id}>
+  <header class="exp-heading">
+    <a href={href('learn/')}>‹ 全部学习路径</a>
+    <h1>{path.title.zh}</h1>
+    <span>8 关 · 约 4 小时 · 无需编程</span>
+    <a class="exp-plan" href={href(planUrl)}>视频与练习清单 ↗</a>
+  </header>
+  <div class="exp-layout">
+    <aside class="exp-rail">
+      <div class="exp-progress">
+        <div><strong data-path-count>已覆盖 0 / 8</strong><a href={first} data-path-next>开始第一关</a></div>
+        <progress data-path-meter max="8" value="0" aria-label="课程进度"></progress>
+      </div>
+      <nav aria-label="八关目录" class="exp-index">
+        {stages.map((s,i)=><Fragment>
+          {(i===0||i===5)&&<p>{i===0?'验证一次预测':'理解模型训练'}<span>2 小时</span></p>}
+          <a href={'#level-'+s.id} data-lesson-link={s.id}>
+            <span>{pad(i+1)}</span><strong>{s.name}</strong><small>{s.total} 分</small>
+          </a>
+        </Fragment>)}
+        <a class="exp-branch-link" data-lesson-link="extensions" href="#extensions">选一条应用方向 <span>↗</span></a>
+      </nav>
+      <label class="exp-mobile-nav"><span>前往</span>
+        <select aria-label="切换关卡" data-mobile-lesson>
+          {stages.map((s,i)=><option value={s.id}>{pad(i+1)}　{s.name}　{s.total} 分钟</option>)}
+          <option value="extensions">应用方向与练习</option>
+        </select>
+      </label>
+      <div class="exp-settings">
+        <a href="#course-map">查看先修关系</a>
+        <a href="#course-records">进度管理</a>
+      </div>
+    </aside>
+    <div class="exp-stage">
+      {stages.map((s,i)=>{
+        const readings = s.unit.materials.filter(m=>!/^Video/.test(m.kind));
+        return <article class="lesson-sheet" id={'level-'+s.id} data-panel={s.id} data-level={s.id} tabindex="-1">
+          <header class="lesson-intro">
+            <div class="lesson-meta"><span>第 {pad(i+1)} 关</span> <span lang="en">{s.unit.titleEn}</span> <small>看与读 {s.unit.minutes} 分钟　动手 {s.practice} 分钟</small></div>
+            <h2>{s.question}</h2>
+            <p>{s.lead}</p>
+            <nav aria-label={'第 '+(i+1)+' 关内容'}>
+              {i===0 && <a href={'#try-'+s.id}>做练习</a>}
+              <a href={'#film-'+s.id}>看视频</a><a href={'#idea-'+s.id}>读原理</a>
+              {i>0 && <a href={'#try-'+s.id}>做练习</a>}
+              <a href={'#check-'+s.id}>换题自测</a>
+            </nav>
+          </header>
+          {i===0 && <section class="exp-try" id={'try-'+s.id}>
+            <OrderLab id={s.id} hint={s.hint} answer={s.answer}/>
+          </section>}
+          <section class="exp-watch" id={'film-'+s.id}>
+            <CourseFilm clip={s.watch}/>
+          </section>
+          <section class="exp-explain" id={'idea-'+s.id}>
+            <h3>{s.concept}</h3><p>{s.explain}</p><p>{s.example}</p>
+            <div class="exp-references">{readings.map(m=><a href={m.url} target="_blank" rel="noreferrer">{m.label} ↗</a>)}
+              <a href={href('learn/#level-'+s.id)}>原单元与资料</a>
+            </div>
+          </section>
+          {i>0 && <section class="exp-try" id={'try-'+s.id}>
+            <OrderLab id={s.id} hint={s.hint} answer={s.answer} task={s.task}/>
+          </section>}
+          <section class="lesson-end" id={'check-'+s.id}>
+            <h3>换个条件，判断还成立吗？</h3>
+            <p>{s.transfer}</p>
+            <details><summary>对照思路</summary><p>{s.resolution}</p></details>
+            <div class="self-check">
+              <div class="lesson-where"><span data-level-status>未记录</span><small data-level-unlock></small></div>
+              <label><input type="checkbox" data-level-check/> <span>{s.check}</span></label>
+              <div class="exp-save">
+                <button type="button" class="exp-action" data-level-done disabled>确认完成</button>
+                <button type="button" data-level-start>标为学习中</button>
+                <button type="button" data-level-prior disabled>已有基础</button>
+                <button type="button" data-level-undo hidden>撤销记录</button>
+              </div>
+              {s.unit.prerequisites.length>0 && <div class="exp-previous">先修单元 {s.unit.prerequisites.map(id=><a href={'#level-'+id}>{titleFor(id)}</a>)}</div>}
+            </div>
+            {(i===4||i===7) && <section class="exp-worksheet">
+              <h3>{i===4?'写一页对照记录':'完成你的一页决策记录'}</h3>
+              <p>{i===4?'填上两种方案的误差、错误次数和损失。用一份失败订单解释为什么决定可能改变。':'写清任务、基线、证据、失败例子和下一步。把新网络和简单的分段规则放在同一批未见订单上比较，说明什么结果才支持换模型。'}</p>
+              <a href={href('worksheets/printing-decision.md')} download="printing-decision.md">下载空白记录表 · Markdown ↓</a>
+              <details><summary>核对对照表</summary>
+                <p>原软件平均错 4 分钟，漏放 B。模型平均错 1 分钟，误放 C。两种方法都只做对了三次中的两次。</p>
+                <p>甲的超时代价高，原软件和模型分别损失 1 点和 10 点。乙的误推迟代价高，分别损失 10 点和 1 点。如果绝对不允许超时，还需先检查是否满足这项要求。</p>
+              </details>
+            </section>}
+            {i===4 && <p class="exp-early">已完成前半程？现在可以试试<a href="#branch-optimize">有限预算下的实验选择</a>，也可以继续学训练原理。</p>}
+            <nav class="lesson-move" aria-label={'第 '+(i+1)+' 关前后导航'}>
+              {i>0 ? <a href={'#level-'+stages[i-1].id}>‹ {stages[i-1].name}</a> : <a href={href()}>返回首页</a>}
+              {i<stages.length-1?<a href={'#level-'+stages[i+1].id}>下一关 · {stages[i+1].name} ›</a>:<a href="#extensions">选择下一步 ›</a>}
+            </nav>
+          </section>
+        </article>
+      })}
+      <article class="lesson-sheet" id="extensions" data-panel="extensions" tabindex="-1">
+        <div class="lesson-intro">
+          <div class="lesson-meta">应用练习 <span lang="en">Next steps</span></div>
+          <h2>下一件想做成的事</h2>
+          <p>按需要选一条就好。每关都有视频选段、中文原理、动手练习和自测。试验和工具调用均为本地模拟。</p>
+        </div>
+        <nav class="exp-branch-nav">{workshops.map(e=><a href={'#branch-'+e.id}>{e.name}</a>)}</nav>
+        {workshops.map(e=><section class="exp-branch" id={'branch-'+e.id}>
+          <div class="branch-title">
+            <div><small>{e.lessons.length} 关　·　{e.time}</small><h3><a href={href(e.url)}>{e.name}</a></h3></div>
+            <WorkshopMark track={e.id}/>
+          </div>
+          <p>{e.deliver}</p>
+          <div class="branch-open">
+            <a href={href(e.first)}>开始{e.name} ›</a>
+            <a href={href(e.plan)}>视频与练习清单 ↗</a>
+            <a href={href(e.sheet)} download>空白记录表 ↓</a>
+          </div>
+          <nav class="branch-lessons" aria-label={e.name+'全部关卡'}>
+            {e.lessons.map((s,i)=><a href={href(e.url+'#level-'+s.id)}><small>{badge(e,i)}</small><strong>{s.name}</strong><small>{s.total} 分</small></a>)}
+          </nav>
+          <details class="branch-sample">
+            <summary>先做一道热身题</summary>
+            <CourseFilm clip={e.watch}/>
+            <p>{e.exercise}</p><details><summary>展开参考答案</summary><p>{e.answer}</p></details>
+          </details>
+          <details class="branch-sample">
+            <summary>知识地图中的相关单元</summary>
+            <p class="branch-reading">{Array.from(new Set(e.lessons.map(l=>l.unit))).map(id=><a href={href('learn/#level-'+id)}>{titleFor(id)}</a>)}</p>
+          </details>
+        </section>)}
+        <nav class="lesson-move"><a href="#level-neural-camp">‹ 神经网络</a><a href={href('map/')}>完整知识地图 ›</a></nav>
+      </article>
+    </div>
+  </div>
+  <p data-path-message aria-live="polite" role="status"></p>
+  <footer class="exp-foot">
+    <p>示例为虚构的 3D 打印订单。视频链接在新窗口打开，选段需自行暂停。也可以直接读中文原理、看提示，再做题。</p>
+    <p><span data-path-summary></span>　<span data-path-storage></span> 答题和翻页不会自动记录完成。</p>
+    <details id="course-map"><summary>八关先修关系与知识地图</summary><p>图中只标出各单元的选读时间。左侧目录和清单还包含动手练习时间。</p><PathGraph steps={scope}/></details>
+    <div id="course-records"><ProgressControls currentPath={path.id}/></div>
+  </footer>
+  <noscript>未启用 JavaScript 时可顺序浏览课程、视频和题解。互动检查与进度功能需要 JavaScript。</noscript>
+  <script type="application/json" data-path-data set:html={JSON.stringify(scope).replace(/</g,'\\u003c')}/>
+</div>
+<script>
+  import '../../scripts/experiment';
+  import '../../scripts/learning-path';
+  import '../../scripts/path-graph';
+</script>

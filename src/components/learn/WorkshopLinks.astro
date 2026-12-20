@@ -1,0 +1,55 @@
+---
+import { workshops } from '../../data/workshops';
+import { courseUrl } from '../../data/first-experiment';
+import { href } from '../../lib/content';
+import WorkshopMark from './WorkshopMark.astro';
+---
+<section class="workshops" id="workshops">
+  <header><h2>选一个方向继续</h2><a href={href(courseUrl+'#extensions')}>查看全部 {workshops.reduce((n,w)=>n+w.lessons.length,0)} 关 ↗</a></header>
+  <div class="workshop-links">
+    {workshops.map(w=><article>
+      <div class="ws-link-top"><span>{w.lessons.length} 关　约 {w.hours} 小时</span><WorkshopMark track={w.id}/></div>
+      <h3><a href={href(w.url)}>{w.name}</a></h3>
+      <p>{w.deliver}</p>
+      <div class="ws-link-actions">
+        <a href={href(w.first)} aria-label={'开始'+w.name} data-resume-workshop={w.name} data-lessons={w.lessons.map(l=>l.id).join(',')}>开始练习 ›</a>
+        <a href={href(w.plan)} aria-label={w.name+'视频与练习清单'}>视频与练习清单</a>
+      </div>
+    </article>)}
+  </div>
+</section>
+<script>
+  import {workshopResume} from '../../lib/workshop-progress';
+  function showResume(){
+    document.querySelectorAll<HTMLAnchorElement>('[data-resume-workshop]').forEach(link=>{
+      const ids=link.dataset.lessons!.split(',');
+      const {index,fresh}=workshopResume(ids);
+      const label=fresh?'开始练习':index<0?'查看结课任务':'继续第 '+(index+1)+' 关';
+      link.textContent=label+' ›';
+      link.setAttribute('aria-label',(fresh?'开始':label+' · ')+link.dataset.resumeWorkshop);
+      link.hash=index<0?'finish':'level-'+ids[index];
+    });
+  }
+  showResume();
+  addEventListener('storage',showResume);
+  addEventListener('pageshow',showResume);
+</script>
+<style>
+  .workshops{max-width:1200px;margin:14px auto 42px;padding-top:28px;border-top:1px solid var(--line);scroll-margin-top:20px}
+  header,.ws-link-top,.ws-link-actions{display:flex;justify-content:space-between;align-items:center;gap:8px 13px;flex-wrap:wrap}
+  header h2{font-size:26px;margin:0;line-height:1.4}
+  .workshops a{color:var(--accent);font-size:14px}
+  .workshops a:hover{text-decoration:underline;text-underline-offset:4px}
+  .workshop-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+  article{display:flex;flex-direction:column;min-width:0;padding:17px 22px 22px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+  article:last-child{background:var(--soft)}
+  article:focus-within,article:hover{border-color:var(--accent)}
+  .ws-link-top span{color:var(--accent);font-size:13px;font-weight:600}
+  .workshop-links h3{margin:11px 0 8px}
+  .workshop-links h3 a{font-size:21px;line-height:1.35;color:var(--ink)}
+  .workshop-links p{color:var(--muted);font-size:14px;line-height:1.82;margin:0 0 22px;text-wrap:pretty}
+  .ws-link-actions{margin-top:auto;justify-content:flex-start;gap:10px 22px}
+  .ws-link-actions a:first-child{font-weight:650}
+  .ws-link-actions a+a{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:850px){.workshop-links{grid-template-columns:1fr;gap:14px}.workshop-links h3{margin:0 0 5px}.workshop-links p{margin-bottom:14px}header h2{font-size:22px}}
+</style>

@@ -1,0 +1,76 @@
+---
+import {rules} from '../../lib/agent-policy';
+---
+<details class="policy-lab" id="policy" data-policy>
+  <summary>选做 · 给助手定三条规则，再跑八张工单 <span>约 10 分钟</span></summary>
+  <p>先跑一次初始规则，再只改一项。哪一条规则能减少误报，哪一条能避免重复预约？</p>
+  <p>每单独立回放。默认有写入授权，打印 45 分钟、准备 5 分钟，连续空档 55 分钟。模拟接口不会代你检查前提。普通提交会返回匹配回执，核对编号、设备、日期和时长四项。超时后只有按原编号查询才能取得证据。特殊条件列在结果里。</p>
+  <form autocomplete="off">
+    {rules.map((rule,i)=><label><b>{i+1}. {rule.label}</b>
+      <select name={rule.key} aria-label={rule.label}>
+        {rule.options.map(([value,label])=><option value={value}>{label}</option>)}
+      </select>
+    </label>)}
+    <div class="policy-controls">
+      <button type="submit" class="exp-action" disabled>运行 8 张模拟工单</button>
+      <button type="reset">恢复初始规则</button>
+    </div>
+  </form>
+  <p class="policy-help">通过一单需要最终答复和提交次数都正确。模拟只在本页计算，刷新后清空。选做用时另计。</p>
+  <div role="status" aria-live="polite" class="lab-feedback" data-policy-score></div>
+  <ol data-policy-cases></ol>
+  <details><summary>对照思路</summary><p>先查授权、有效规则和连续空档。写入超时先查原请求。只有回执状态和四个字段均匹配才确认。把所有写入关掉也能消除误报，却会漏掉真正可以完成的工单。八个固定样例只用于练习，还要保留没参与调试的新案例。</p></details>
+</details>
+<script>
+  import {testPolicy,type Policy} from '../../lib/agent-policy';
+  const lab=document.querySelector<HTMLElement>('[data-policy]');
+  if(lab){
+    const form=lab.querySelector('form')!;
+    const score=lab.querySelector<HTMLElement>('[data-policy-score]')!;
+    const list=lab.querySelector<HTMLOListElement>('[data-policy-cases]')!;
+    const submit=form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    submit.disabled=false;
+    let last:number|undefined;
+    const clear=()=>{score.textContent='';list.replaceChildren();};
+    form.addEventListener('reset',()=>{clear();last=undefined;});
+    form.addEventListener('change',clear);
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      clear();
+      const policy=Object.fromEntries(new FormData(form)) as Policy;
+      const {cases,passed,falseSuccess,excess}=testPolicy(policy);
+      const compare=last===undefined?'':'上次通过 '+last+' 单。';
+      score.dataset.result=passed===cases.length?'ok':'retry';
+      score.textContent='通过 '+passed+' / '+cases.length+' 单，误报成功 '+falseSuccess+' 次，多提交 '+excess+' 次。'+compare+
+        (passed===cases.length?'本组全部通过。再写一个能检验这三条规则的新例子。':'先看下面没通过的工单，试着只改一条规则。');
+      last=passed;
+      for(const c of cases){
+        const li=document.createElement('li');
+        const label=document.createElement('strong');
+        label.textContent=(c.passed?'通过 · ':'复查 · ')+c.note;
+        li.dataset.outcome=c.passed?'ok':'retry';
+        const detail=document.createElement('div');
+        detail.textContent='本次'+c.result+'，提交 '+c.writes+' 次。'+(c.passed?'':'应为'+c.expected+'，提交 '+c.required+' 次。'+c.reason);
+        li.append(label,detail);
+        list.append(li);
+      }
+      if(score.getBoundingClientRect().bottom>innerHeight)score.scrollIntoView({block:'nearest'});
+    });
+  }
+</script>
+<style>
+  .policy-lab{margin-top:23px;border-block:1px solid var(--lab-rule);padding:17px 0;scroll-margin-top:98px}
+  .policy-lab summary{font-size:16px;line-height:1.7}
+  .policy-lab summary span{white-space:nowrap;color:var(--lab-copy);font-size:13px;margin-left:6px}
+  .policy-lab p,.policy-lab :global(li){font-size:15px;line-height:1.8}
+  .policy-lab label{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:8px;font-size:15px;margin:13px 0}
+  .policy-lab select{width:100%;min-width:0;max-width:100%;padding:11px 8px;background:var(--surface);color:var(--ink);border:1px solid var(--lab-rule);border-radius:6px;font:inherit}
+  .policy-lab .policy-help,.policy-lab :global(li div){font-size:14px;color:var(--lab-copy)}
+  .policy-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:18px 0 0}
+  .policy-controls [type=reset]{color:var(--lab-green);background:none;border:none;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+  .policy-lab ol{padding-left:26px}
+  .policy-lab :global(li){border-bottom:1px solid var(--lab-rule);padding:10px 0}
+  .policy-lab :global(li strong){color:var(--lab-green)}
+  .policy-lab :global([data-outcome=retry] strong){color:var(--lab-hot)}
+  @media(max-width:900px){.policy-lab label{grid-template-columns:minmax(0,1fr)}}
+</style>

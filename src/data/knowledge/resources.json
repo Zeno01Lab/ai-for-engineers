@@ -1,5 +1,375 @@
 [
   {
+    "id": "read-studio-noise",
+    "title": "NIST · 样本波动和标准差",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
+    "provider": "NIST",
+    "language": "英文",
+    "kind": "统计手册",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-attention",
+    "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+    "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+    "provider": "3Blue1Brown",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-bias",
+    "title": "Machine Learning Fundamentals: Bias and Variance",
+    "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+    "provider": "StatQuest with Josh Starmer",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-confusion",
+    "title": "Machine Learning Fundamentals: The Confusion Matrix",
+    "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+    "provider": "StatQuest with Josh Starmer",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-embeddings",
+    "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+    "url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+    "provider": "3Blue1Brown",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-evals",
+    "title": "AI Agent Evals: How to Test What Matters",
+    "url": "https://www.youtube.com/watch?v=jefzKhIN1rk",
+    "provider": "Vanishing Gradients",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-loop",
+    "title": "CMU AI Agents (Fall 2026) | Lecture 1: What Are Agents? And How Do They Work?",
+    "url": "https://www.youtube.com/watch?v=w05Mk2tjl_U",
+    "provider": "CS Learn at Carnegie Mellon",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-objective",
+    "title": "Basic optimization problem formulation",
+    "url": "https://www.youtube.com/watch?v=PAwypf9bOAM",
+    "provider": "OpenMDAO",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-pareto",
+    "title": "Multiobjective optimization",
+    "url": "https://www.youtube.com/watch?v=ELLHqHk32II",
+    "provider": "OpenMDAO",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-rag",
+    "title": "What is Retrieval-Augmented Generation (RAG)?",
+    "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+    "provider": "IBM Technology",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-split",
+    "title": "Machine Learning Fundamentals: Cross Validation",
+    "url": "https://www.youtube.com/watch?v=fSytzGwwBVw",
+    "provider": "StatQuest with Josh Starmer",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-spread",
+    "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+    "url": "https://www.youtube.com/watch?v=SzZ6GpcfoQY",
+    "provider": "StatQuest with Josh Starmer",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-structure",
+    "title": "OpenAI DevDay 2024 | Structured outputs for reliable applications",
+    "url": "https://www.youtube.com/watch?v=kE4BkATIl9c",
+    "provider": "OpenAI",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-tool",
+    "title": "What is Tool Calling? Connecting LLMs to Your Data",
+    "url": "https://www.youtube.com/watch?v=h8gMhXYAv1k",
+    "provider": "IBM Technology",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-ucb",
+    "title": "Bayesian Optimization",
+    "url": "https://www.youtube.com/watch?v=Kq6_kzlwSUQ",
+    "provider": "DataMListic",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-workflow",
+    "title": "Building Effective Agents with LangGraph",
+    "url": "https://www.youtube.com/watch?v=aHCDrAbH_go",
+    "provider": "LangChain",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-split",
+    "title": "scikit-learn · 如何划分和交叉验证",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "provider": "scikit-learn",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-tree",
+    "title": "scikit-learn · 决策树与回归树",
+    "url": "https://scikit-learn.org/stable/modules/tree.html",
+    "provider": "scikit-learn",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-ucb",
+    "title": "BoTorch · 置信上界选点公式",
+    "url": "https://botorch.readthedocs.io/en/stable/acquisition.html#botorch.acquisition.analytic.UpperConfidenceBound",
+    "provider": "BoTorch",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-pareto",
+    "title": "pymoo · 受约束的双目标问题",
+    "url": "https://pymoo.org/getting_started/part_1.html",
+    "provider": "pymoo",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-llm",
+    "title": "3Blue1Brown · 词嵌入与预测下一个词元",
+    "url": "https://www.3blue1brown.com/lessons/gpt/",
+    "provider": "3Blue1Brown",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-attention",
+    "title": "3Blue1Brown · 注意力机制逐步图解",
+    "url": "https://www.3blue1brown.com/lessons/attention/",
+    "provider": "3Blue1Brown",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-structure",
+    "title": "OpenAI · 结构化输出与输入不匹配的处理",
+    "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "provider": "OpenAI",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-rag",
+    "title": "IBM · 检索增强生成图解",
+    "url": "https://www.ibm.com/think/topics/retrieval-augmented-generation",
+    "provider": "IBM",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-agent",
+    "title": "Anthropic · 工作流与智能体",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "provider": "Anthropic",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "read-studio-eval",
+    "title": "Anthropic · 如何评测智能体",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "provider": "Anthropic",
+    "language": "英文",
+    "kind": "官方图文与说明",
+    "verifiedAt": "2026-12-20",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-intro",
+    "title": "Stanford CS229 · Lecture 1 · 监督学习",
+    "url": "https://www.youtube.com/watch?v=UzxYlbK2c7E",
+    "provider": "Stanford",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-linear",
+    "title": "Stanford CS229 · Lecture 2 · 回归与梯度下降",
+    "url": "https://www.youtube.com/watch?v=5u4G23_OohI",
+    "provider": "Stanford",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-generalize",
+    "title": "Stanford CS229 · Lecture 3 · 泛化与分类",
+    "url": "https://www.youtube.com/watch?v=HZ4cvaztQEs",
+    "provider": "Stanford",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-metrics",
+    "title": "Satisficing and Optimizing Metrics · 约束和优化指标",
+    "url": "https://www.youtube.com/watch?v=BH9mlmdXzzI",
+    "provider": "DeepLearningAI",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-vectors",
+    "title": "Vectors · 向量究竟是什么？",
+    "url": "https://www.youtube.com/watch?v=fNk_zzaMoSs",
+    "provider": "3Blue1Brown",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-network",
+    "title": "But what is a neural network? · 神经网络的结构",
+    "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+    "provider": "3Blue1Brown",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-trees",
+    "title": "Regression Trees, Clearly Explained!!! · 回归树",
+    "url": "https://www.youtube.com/watch?v=g9c66TUylZ4",
+    "provider": "StatQuest with Josh Starmer",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-bayesian",
+    "title": "INFORMS TutORial: Bayesian Optimization · 贝叶斯优化",
+    "url": "https://www.youtube.com/watch?v=c4KKvyWW_Xk",
+    "provider": "INFORMS",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-llms",
+    "title": "Large Language Models explained briefly · 大语言模型简介",
+    "url": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
+    "provider": "3Blue1Brown",
+    "language": "English · 英文",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-vectors-zh",
+    "title": "线性代数的本质 · 01 向量究竟是什么？",
+    "url": "https://www.bilibili.com/video/BV1Ys411k7yQ/",
+    "provider": "3Blue1Brown",
+    "language": "中文字幕",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
+    "id": "video-lab-network-zh",
+    "title": "深度学习之神经网络的结构 · Part 1",
+    "url": "https://www.bilibili.com/video/BV1bx411M7Zx/",
+    "provider": "3Blue1Brown",
+    "language": "中文字幕",
+    "kind": "Video · 选看片段",
+    "verifiedAt": "2026-12-19",
+    "verification": "official-page-checked"
+  },
+  {
     "id": "res-scikit-learn-org-64104a5181",
     "title": "scikit-learn 实验陷阱",
     "url": "https://scikit-learn.org/stable/common_pitfalls.html",

@@ -1,0 +1,69 @@
+---
+import type { WorkshopLesson } from '../../data/workshops';
+import { labCards } from '../../lib/workshop-labs';
+import { scenarios } from '../../lib/workshop-sim';
+import WorkshopDiagram from './WorkshopDiagram.astro';
+interface Props {lesson:WorkshopLesson}
+const {lesson:s}=Astro.props;
+const cards=labCards(s.id);
+const sims=scenarios(s.id);
+const variants=cards.length?cards:sims;
+---
+<div class="order-lab ws-lab" data-activity={s.id}>
+  <div class="lab-title">
+    <h3>{sims.length?'逐步模拟':'动手试一试'}</h3>
+    <button type="button" class="lab-reset" data-work-reset hidden>重置本题</button>
+  </div>
+  <p>{s.task}</p>
+  {variants.length>1 && <div class="ws-switch" role="group" aria-label="练习情境" hidden>
+    {variants.map((v,i)=><button type="button" data-variant={i} aria-pressed={i===0?'true':'false'}>{v.tab}</button>)}
+  </div>}
+  {cards.map((card,i)=><form data-activity-card={i} autocomplete="off" novalidate>
+    <p class="ws-prompt">{card.problem}</p>
+    {card.diagram && <WorkshopDiagram kind={card.diagram} variant={i}/>}
+    {card.table && <table>
+      <caption class="sr-only">{s.name} · {card.tab}</caption>
+      <thead><tr>{card.table[0].map(v=><th scope="col">{v}</th>)}</tr></thead>
+      <tbody>{card.table.slice(1).map(row=><tr>{row.map((v,j)=>j===0?<th scope="row">{v}</th>:<td>{v}</td>)}</tr>)}</tbody>
+    </table>}
+    {card.note && <p class="ws-note">{card.note}</p>}
+    {card.fields.map((f,j)=>{
+      const name='field'+j;
+      return f.type==='json' ? <div class="ws-json">
+        <label for={s.id+'-'+i+'-json'}>{f.prompt}</label>
+        <textarea id={s.id+'-'+i+'-json'} rows={s.id==='tools'?7:5} name={name} spellcheck="false" autocapitalize="off" maxlength="650" autocomplete="off" set:text={f.initial}/>
+        {card.response && <div>
+          <button class="ws-request" data-request type="button" disabled>发送模拟查询 →</button>
+          <pre data-reply hidden></pre>
+        </div>}
+      </div> : f.type==='number' ? <label class="try-number ws-number">
+        <span>{f.prompt}</span>
+        <span><input type="number" name={name} aria-label={f.prompt} step="any" placeholder="?" />{f.unit}</span>
+      </label> : <fieldset data-choice={j}>
+        <legend>{f.prompt}</legend>
+        <div class="lab-picks">{f.options.map(([value,label])=><label>
+          <input type={f.type} name={name} value={value}/>{label}
+        </label>)}</div>
+      </fieldset>
+    })}
+    <div class="lab-submit"><button type="submit" class="exp-action" disabled>检查答案</button><span>只在本页核对，可多次尝试</span></div>
+  </form>)}
+  {sims.length>0 && <div data-simulation>
+    <p class="ws-note" data-run-count aria-live="polite" hidden></p>
+    <p class="ws-prompt" data-sim-intro>{sims[0].intro}</p>
+    <div class="ws-monitor" hidden>
+      <div class="ws-balance"><b data-counter></b><span data-budget></span></div>
+      <ol data-history aria-label="操作和返回记录"></ol>
+      <div data-step></div>
+    </div>
+    <div class="replay-links">
+      <button type="button" data-replay-download hidden>下载本次模拟记录 ↓</button>
+      <button type="button" data-replay-bundle hidden>合并下载全部情境 ↓</button>
+    </div>
+  </div>}
+  <div class="lab-feedback" data-feedback role="status" aria-live="polite"></div>
+  <div class="lab-guidance">
+    <details><summary>给我提示</summary><p>{s.hint}</p></details>
+    <details><summary>查看题解</summary><p>{s.answer}</p></details>
+  </div>
+</div>

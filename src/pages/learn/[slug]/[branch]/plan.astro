@@ -1,0 +1,11 @@
+---
+import StudyPlan from '../../../../components/learn/StudyPlan.astro';
+import {coursePath} from '../../../../data/first-experiment';
+import {workshops, type Workshop} from '../../../../data/workshops';
+export function getStaticPaths(){
+  const slug=coursePath?.id;
+  return slug?workshops.map(workshop=>({params:{slug,branch:workshop.id},props:{workshop}})):[];
+}
+interface Props {workshop:Workshop}
+---
+<StudyPlan workshop={Astro.props.workshop}/>

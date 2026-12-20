@@ -1,4 +1,20 @@
-# Video courses and personalization — version 13 candidate
+# Video courses and personalization
+
+## 2026-12-20 · Application workshops
+
+The three workshops assign 18 segments from 17 original English videos. Two videos already appeared in the introductory warm-ups. The final two agent lessons use separate sections of the same interview. The library now has video selections for 27 of the 33 shared units. The 18 practice lessons have independent self-assessment records.
+
+The resource registry holds titles, publishers and URLs. The workshop data adds a viewing question and an editorial start and end position. Links open YouTube at the start. Learners pause at the end of the segment. The Chinese explanation and exercises are available without opening the player. No video files are hosted here.
+
+Source identifiers, provider names and durations were checked against the public video metadata. The build compares lesson links to printable plans, checks ranges against the recorded durations and includes viewing in each reading budget. Clip boundaries are teaching suggestions. Playback in each region, subtitle availability and learning outcomes have not been verified.
+
+## 2026-12-19 · First AI experiment
+
+The eight lessons and three extensions link to nine original videos, with two additional Chinese subtitle links. The Stanford excerpts use the chapter positions in Stanford Engineering Everywhere. Each lesson has a viewing prompt, Chinese explanation, interactive exercise, hint, worked solution and transfer question. The printable plan shares those source records.
+
+The existing course library keeps its seven university entries. 22 of the 33 shared units now have video selections. The experiment and its downloadable CSV files use synthetic records. The decision worksheet is completed offline. Timings are learning estimates. Player availability and end-to-end playback remain unverified.
+
+## Previous release notes · version 13
 
 Adds seven public video-course entries: Stanford CS229 (2018), CS224N (2024), CS231n (official prior-year playlist), MIT 6.S191 (2026), 6.034 (2010), 18.06 (OCW Spring 2010, recordings Fall 1999), and Berkeley CS188 (Spring 2026). The checked CMU Fall 2023 Panopto recordings require login and are labelled accordingly. Official catalog/playlist links were checked on 2026-10-10; individual playback was not certified.
 

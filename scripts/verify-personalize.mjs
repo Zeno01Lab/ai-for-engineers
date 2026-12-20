@@ -10,7 +10,7 @@ for(const bad of [{goal:''},{successCriterion:''},{weeklyMinutes:0},{weeklyMinut
 const arbitrary=buildIntake({...input,goal:'<script>alert(1)</script>',email:'ignored@example.invalid'},ids);assert.equal(arbitrary.goal.zh,'<script>alert(1)</script>');assert(!('email' in arbitrary));assert.equal({}.polluted,undefined);
 const {readdirSync}=await import('node:fs');let publicVideos=0;
 for(const file of readdirSync('src/content/resources')){const raw=readFileSync('src/content/resources/'+file,'utf8'),d=parse(raw.split('---')[1]);if(!d.videoResourceId)continue;assert(byId.has(d.videoResourceId));assert(['public','login-required'].includes(d.videoAccess));assert(d.videoEdition);for(const id of d.unitIds??[])assert(ids.includes(id));if(d.videoAccess==='public')publicVideos++;}
-assert.equal(publicVideos,7);assert.equal(units.filter(u=>u.resourceSelections.some(s=>/^Video/.test(byId.get(s.resourceId).kind))).length,20);
+assert.equal(publicVideos,7);assert.equal(units.filter(u=>u.resourceSelections.some(s=>/^Video/.test(byId.get(s.resourceId).kind))).length,27);
 const client=readFileSync('src/scripts/personalize.ts','utf8');assert(!/\b(fetch|XMLHttpRequest|localStorage|sessionStorage)\b/.test(client));
 const page=readFileSync('src/pages/learn/personalize.astro','utf8');assert(/data-intake-submit disabled/.test(page));assert(page.includes('autocomplete="off"'));
-console.log('PASS: anonymous intake bounds, explicit known IDs, data-only request, no intake network/storage calls, 7 public video courses and 20 video-backed units.');
+console.log('PASS: anonymous intake bounds, explicit known IDs, data-only request, no intake network/storage calls, 7 public video courses and 27 video-backed units.');

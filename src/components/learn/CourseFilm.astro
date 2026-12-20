@@ -1,0 +1,18 @@
+---
+import type { stages } from '../../data/first-experiment';
+interface Props { clip: (typeof stages)[number]['watch']; }
+const {clip} = Astro.props;
+---
+<div class="lesson-film">
+  <div class="film-head">
+    <a class="film-play" href={clip.url} target="_blank" rel="noreferrer" aria-label={'播放 ' + clip.label + '（新窗口）'}>
+      <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M7 4.8a1 1 0 0 1 1.5-.9l12 7.2a1 1 0 0 1 0 1.8l-12 7.2a1 1 0 0 1-1.5-.9z"/></svg>
+    </a>
+    <div>
+      <p>{clip.provider} <span>·</span> {clip.range}</p>
+      <a class="film-link" href={clip.url} title={clip.title} target="_blank" rel="noreferrer">{clip.label} ↗</a>
+    </div>
+    {clip.companion && <a class="film-backup" href={clip.companion.url} target="_blank" rel="noreferrer">{clip.companion.language==='中文字幕'?'B 站中字':'课程书签'} ↗</a>}
+  </div>
+  <p class="film-task"><b>带着问题看</b>{clip.task}</p>
+</div>

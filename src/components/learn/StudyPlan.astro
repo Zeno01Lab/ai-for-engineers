@@ -1,0 +1,135 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {courseUrl as firstUrl, planUrl, stages} from '../../data/first-experiment';
+import {workshops, type Workshop} from '../../data/workshops';
+import {href} from '../../lib/content';
+
+interface Props {workshop?:Workshop}
+const {workshop:w}=Astro.props;
+const courseUrl=w?.url??firstUrl;
+const title=w?w.name+' · '+w.lessons.length+' 关清单':'八关视频与练习清单';
+const units=w ? w.lessons.map((l,i)=>({...l,number:i+1})) : stages.map((s,i)=>({
+  ...s,goal:s.takeaway,read:s.unit.minutes,group:i<5?0:1,number:i+1
+}));
+const starts=units.filter((l,i)=>i===0 || l.group!==units[i-1].group);
+const sessions=starts.map((first,i)=>{
+  const group=units.filter(l=>l.group===first.group);
+  const minutes=group.reduce((sum,l)=>sum+l.total,0);
+  return {name:'groupTitle' in first?first.groupTitle:(i?'再看模型怎样学习':'先验证一次预测'),
+    units:group,time:minutes===120?'约 2 小时':minutes+' 分钟',
+    output:w?w.assignment.outcomes[i]:i?'画出输入和输出，手算模型训练与预测各一次。':'交一张方案对照表，说明什么时候值得换模型。'};
+});
+const reading = units.reduce((sum,s)=>sum+s.read,0);
+const practice = units.reduce((sum,s)=>sum+s.practice,0);
+---
+<Layout title={title} description={(w?.name??'工程师的第一个 AI 实验')+'。逐关查看学习目标、视频选段、动手练习和建议用时，可打印。'}>
+  <div class="study-plan" class:list={{'long-plan':units.length>8}}>
+    <nav class="plan-options" aria-label="切换学习清单">
+      <a href={href(planUrl)} aria-current={!w?'page':undefined}>入门八关</a>
+      {workshops.map(t=><a href={href(t.plan)} aria-current={t.id===w?.id?'page':undefined}>{t.name}</a>)}
+    </nav>
+    <header class="plan-header">
+      <div>
+        <a href={href(courseUrl)}>‹ {w?'进入课程':'工程师的第一个 AI 实验'}</a>
+        <h1>{title}</h1>
+        <p>看视频与选读 {reading} 分钟　动手 {practice} 分钟　共约 {(reading+practice)/60} 小时</p>
+      </div>
+      <button type="button" data-print-plan hidden>打印清单</button>
+    </header>
+    <p class="plan-tip">{w?w.after+'。'+w.deliver+'原版视频使用英语。':'第一关先做 5 分钟挑战。后面每关先看选段，再读中文原理，最后动手。'}视频在新窗口打开，到标记的结束时间请自行暂停。时间紧时可直接读站内讲解。</p>
+    {sessions.map((session,i)=><section>
+      <header class="plan-part">
+        <h2><span>{i+1} / 2</span> {session.name} <small>{session.time}</small></h2>
+        <p>{session.output}</p>
+      </header>
+      <div class="plan-cols" aria-hidden="true"><span>关卡 · 建议用时</span><span>学会什么</span><span>看哪一段</span><span>动手做什么</span></div>
+      {session.units.map(s=><article data-plan-row={s.id}>
+        <div class="plan-unit">
+          <h3><a href={href(courseUrl+'#level-'+s.id)}>{String(s.number).padStart(2,'0')}　{s.name}</a></h3>
+          <small>看与读 {s.read} 分 ＋ 动手 {s.practice} 分</small>
+        </div>
+        <p>{s.goal}</p>
+        <div class="plan-video">
+          <a href={s.watch.url} title={s.watch.title} target="_blank" rel="noreferrer">{s.watch.label} ↗</a>
+          {w && <small class="plan-provider">{s.watch.provider}</small>}
+          <small>{s.watch.range}</small>
+        </div>
+        <div class="plan-practice">{s.task} <a href={href(courseUrl+'#try-'+s.id)} aria-label={'动手做'+s.name+'练习'}>做题 →</a>
+          {s.id==='dispatch' && <a class="plan-extra" href={href(courseUrl+'#policy')}>选做 · 8 单测试 ↗</a>}
+        </div>
+      </article>)}
+    </section>)}
+    <nav aria-label="结课与延伸练习">
+      <a href={href(w?.sheet??'worksheets/printing-decision.md')} download>{w?'下载结课记录表 ↓':'下载一页决策记录表 ↓'}</a>
+      {w?<a href={href(w.first)}>从第一关开始 →</a>:<strong>下一步选一条</strong>}
+      {workshops.filter(e=>e.id!==w?.id).map(e=><a href={href(e.url)}>{e.name} →</a>)}
+    </nav>
+  </div>
+</Layout>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-print-plan]')!;
+  button.hidden=false;
+  button.addEventListener('click',()=>window.print());
+</script>
+<style>
+  .study-plan{padding:28px 0 40px;font-variant-numeric:tabular-nums}
+  .study-plan a{color:var(--accent);font-weight:600}
+  .study-plan a:hover{text-decoration:underline;text-underline-offset:.25em}
+  .study-plan p,.study-plan h2,.study-plan h3{margin:0}
+  .plan-header,.plan-part,.study-plan nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px}
+  .plan-header a{font-size:14px}
+  .plan-header h1{font-size:clamp(25px,4vw,42px);letter-spacing:-.035em;margin:13px 0 7px;line-height:1.3;text-wrap:balance}
+  .plan-header button{border:none;border-radius:7px;background:var(--accent);color:var(--bg);cursor:pointer;padding:11px 21px;font:inherit;font-size:14px;font-weight:600}
+  .study-plan .plan-tip{font-size:14px;line-height:1.8;background:var(--soft);margin-top:20px;padding:12px 18px;border-left:3px solid var(--accent)}
+  .plan-part{margin:36px 0 14px}
+  .plan-part h2{font-size:21px}
+  .plan-part h2 span{font-size:15px;color:var(--accent);margin-right:10px}
+  .plan-part h2 small{font-weight:500;font-size:14px;margin-left:10px}
+  .plan-part p,.plan-header p{font-size:14px;color:var(--muted)}
+  .study-plan article,.plan-cols{display:grid;grid-template-columns:1.05fr 1.2fr 1.35fr 1.78fr;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.78}
+  .study-plan h3{font-size:16px;letter-spacing:-.015em;line-height:1.6}
+  .plan-cols{font-size:13px;color:var(--muted);padding:8px 0;border-top:1px solid var(--line)}
+  .study-plan article small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+  .plan-practice a{white-space:nowrap}
+  .plan-practice .plan-extra{display:block;margin-top:4px}
+  .study-plan nav{justify-content:flex-start;margin-top:25px;font-size:14px;gap:10px 24px}
+  .study-plan .plan-options{margin:0 0 26px;gap:6px 10px}
+  .plan-options a{padding:5px 12px;border:1px solid var(--line);border-radius:18px;font-size:13px}
+  .plan-options a[aria-current]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+  @media screen and (max-width:950px){
+    .plan-cols{display:none}
+    .study-plan article{grid-template-columns:1fr 1.35fr;gap:9px 21px}
+    .plan-part{padding-bottom:15px;border-bottom:1px solid var(--line)}
+  }
+  @media screen and (max-width:630px){
+    .study-plan{padding-top:20px}
+    .study-plan article{grid-template-columns:1fr;gap:8px}
+    .plan-part{margin:25px 0 0;gap:6px}
+    .plan-part h2{font-size:18px}
+    .plan-part h2 small{font-size:12px}
+    .plan-video{padding:8px 12px;background:var(--soft);border-radius:6px}
+    .plan-header button{padding:6px 14px}
+    .study-plan nav{align-items:flex-start;flex-direction:column}
+    .study-plan .plan-options{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:16px}
+    .plan-options a{padding-inline:4px;text-align:center}
+    .plan-video small{display:inline-block;margin-right:7px}
+    .plan-video a{display:block}
+  }
+  @page{size:A4 landscape;margin:10mm}
+  @media print{
+    .study-plan .plan-options,.study-plan .plan-provider{display:none}
+    .long-plan section + section{break-before:page}
+    :global(body > header),:global(body > footer),:global(body > .skip),.plan-header button,.plan-practice a,.plan-tip{display:none!important}
+    :global(html),:global(body),:global(main){max-width:100%!important;width:100%!important;background:white!important;padding:0!important;margin:0!important}
+    .study-plan{--accent:#144333;--muted:#404b45;--line:#bac7c1;padding:0;color:#131a18;line-height:1.3}
+    .plan-header h1{font-size:15pt;display:inline;margin:0 0 0 12pt}
+    .plan-header>div,.plan-part{display:flex;width:100%;align-items:baseline;gap:6pt}
+    .plan-header p{margin-left:auto}
+    .plan-header a,.plan-header p,.plan-part p,.plan-part h2 small,.plan-part h2 span,.study-plan article small,.study-plan nav{font-size:8pt}
+    .plan-part{margin:8pt 0 3pt}
+    .plan-part h2{font-size:11pt}
+    .study-plan article,.plan-cols{break-inside:avoid;gap:10pt;padding:4pt 0;line-height:1.35;font-size:8.5pt}
+    .study-plan h3{font-size:9pt;line-height:1.3}
+    .study-plan nav{margin-top:6pt}
+  }
+</style>
